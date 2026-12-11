@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* ── Design tokens (Figma "01 · Foundations", node 4:355) ─────────────── */
+@theme {
+  /* Ink */
+  --color-ink-950: #07080c;
+  --color-ink-900: #0b0d14;
+  --color-ink-800: #12151f;
+  --color-ink-700: #1b1f2c;
+  --color-ink-600: #2a2f3f;
+  --color-ink-500: #454b5e;
+  --color-ink-400: #6b7185;
+  --color-ink-300: #9ca1b2;
+  --color-ink-200: #c9ccd6;
+  --color-ink-100: #e7e8ee;
+  /* Paper */
+  --color-paper-50: #fbfaf7;
+  --color-paper-100: #f4f2ec;
+  --color-paper-200: #e9e6dc;
+  /* Indigo (brand) */
+  --color-indigo-700: #3a2bd9;
+  --color-indigo-600: #4b3bf5;
+  --color-indigo-500: #5b4bff;
+  --color-indigo-400: #7f72ff;
+  --color-indigo-300: #a9a1ff;
+  --color-indigo-100: #e6e3ff;
+  /* Lime (spark) */
+  --color-lime-500: #c8f135;
+  --color-lime-400: #d6ff4a;
+  --color-lime-300: #e5ff8a;
+  /* Status */
+  --color-mint-500: #2fd9a0;
+  --color-amber-500: #ffb020;
+  --color-coral-500: #ff6b4a;
+
+  /* Fonts (CSS vars set by next/font in layout.tsx) */
+  /* Per-glyph fallbacks: Sora/Instrument have no Cyrillic or Thai → Inter / Noto. */
+  --font-display: var(--font-sora), var(--font-inter), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), var(--font-thai), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), var(--font-serif-cyrillic), var(--font-serif-thai), ui-serif, Georgia, serif;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 40px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
+  --animate-bob: bob 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-dot {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -16; }
+  }
+  @keyframes slide-down {
+    from { opacity: 0; translate: 0 -24px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes bob {
+    0%, 100% { translate: 0 -8px; }
+    50% { translate: 0 8px; }
+  }
+}
+
+/* ── Typography scale (Figma text styles) ─────────────────────────────── */
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 7.8vw, 7rem);
+  line-height: 0.964;
+  letter-spacing: -0.045em;
+}
+@utility text-display-l {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 5.6vw, 5rem);
+  line-height: 1.025;
+  letter-spacing: -0.044em;
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 3.9vw, 3.5rem);
+  line-height: 1.107;
+  letter-spacing: -0.036em;
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.0375em;
+}
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  letter-spacing: -0.036em;
+}
+@utility text-h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.025em;
+}
+@utility text-body-l {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 2rem;
+  letter-spacing: -0.01em;
+}
+@utility text-body-m {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+@utility text-body-s {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+@utility text-label-m {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+@utility text-label-s {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+@utility text-mono-tag {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Pin scroll sequences only where the pinned frame fits the screen. */
+@custom-variant pin (@media (min-width: 64rem) and (min-height: 50rem));
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  /* Lenis drives scrolling itself — native smooth scrolling would fight it. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  body {
+    background: var(--color-ink-950);
+    color: var(--color-paper-50);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-lime-400);
+    color: var(--color-ink-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-indigo-400);
+    outline-offset: 3px;
+  }
+}
+
+/* Thai: no negative tracking (breaks vowel/tone marks) and taller lines for stacked marks. */
+:lang(th) :is(.text-display-xl, .text-display-l, .text-h1, .text-h2, .text-h3, .text-h4) {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+:lang(th) .serif-accent {
+  font-style: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
