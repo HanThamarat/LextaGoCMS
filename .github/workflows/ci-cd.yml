@@ -1,0 +1,73 @@
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    runs-on: self-hosted
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 26, cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+
+  frontend:
+    runs-on: self-hosted
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 26, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+
+  images:
+    # Proves both production images build (this also runs `next build`).
+    runs-on: self-hosted
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t lextago-backend:ci ./backend
+      - run: docker build -t lextago-frontend:ci ./frontend
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: images
+    runs-on: self-hosted
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write env file from secret
+        env:
+          BACKEND_ENV: ${{ secrets.BACKEND_ENV }}
+        run: |
+          test -n "$BACKEND_ENV" || { echo "::error::Secret BACKEND_ENV is empty — paste the whole .env (see .env.production.example)"; exit 1; }
+          umask 077
+          printf '%s\n' "$BACKEND_ENV" > "$RUNNER_TEMP/lextago.env"
+          echo "ENV_FILE=$RUNNER_TEMP/lextago.env" >> "$GITHUB_ENV"
+      - name: Deploy
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: docker compose -p lextago --env-file "$ENV_FILE" -f docker-compose.prod.yml up -d --build --remove-orphans --wait --wait-timeout 180
+      - name: Show status
+        if: always()
+        run: docker compose -p lextago --env-file "$ENV_FILE" -f docker-compose.prod.yml ps
+      - name: Print backend logs on failure
+        if: failure()
+        run: docker compose -p lextago --env-file "$ENV_FILE" -f docker-compose.prod.yml logs --tail=80 backend
+      - name: Prune old images
+        run: docker image prune -f --filter "until=168h"
+      - name: Remove env file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/lextago.env"

@@ -6,7 +6,7 @@ export function AdminTopbar({ title, subtitle, actions }: { title: ReactNode; su
     <header className="flex min-h-20 flex-wrap items-center justify-between gap-4 border-b border-ink-700 px-5 py-3 lg:px-8">
       <div className="flex min-h-14 min-w-0 flex-col justify-center gap-0.5">
         <h1 className="text-h3 text-paper-50">{title}</h1>
-        {subtitle && <p className="text-body-s text-ink-300">{subtitle}</p>}
+        {subtitle && <div className="text-body-s text-ink-300">{subtitle}</div>}
       </div>
       {actions && <div className="flex items-center gap-3">{actions}</div>}
     </header>

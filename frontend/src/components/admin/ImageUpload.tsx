@@ -13,6 +13,8 @@ import { ProjectThumb } from "./ProjectThumb";
 export function ImageUpload({
   currentUrl,
   accent,
+  fit,
+  aspectClassName = "aspect-[16/10]",
   pendingFile,
   onPick,
   onRemove,
@@ -21,7 +23,9 @@ export function ImageUpload({
   disabled,
 }: {
   currentUrl: string | null;
-  accent: ProjectAccent;
+  accent?: ProjectAccent;
+  fit?: "cover" | "contain";
+  aspectClassName?: string;
   pendingFile: File | null;
   onPick: (file: File) => void;
   onRemove: () => void;
@@ -39,8 +43,8 @@ export function ImageUpload({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="group/cover relative aspect-[16/10] overflow-hidden rounded-lg border border-ink-700">
-        <ProjectThumb coverUrl={shown} accent={accent} sizes="420px" className="absolute inset-0" />
+      <div className={cn("group/cover relative overflow-hidden rounded-lg border border-ink-700", aspectClassName)}>
+        <ProjectThumb coverUrl={shown} accent={accent} fit={fit} sizes="420px" className="absolute inset-0" />
         {!disabled && (
           <button
             type="button"

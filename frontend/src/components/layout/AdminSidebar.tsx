@@ -12,6 +12,7 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import { cn } from "@/lib/cn";
 import { adminPaths } from "@/lib/site";
 import { selectSession } from "@/store/auth/authSlice";
+import { useListLeadsQuery } from "@/store/leads/leadsApi";
 import { useAppSelector } from "@/store/hooks";
 
 /**
@@ -35,6 +36,9 @@ export function AdminSidebar({
   const pathname = usePathname();
   const session = useAppSelector(selectSession);
   const permissions = session?.permissions ?? {};
+  // "New brief" count on the Leads item (shares the board's cache for "All sources")
+  const { data: board } = useListLeadsQuery(undefined, { skip: !permissions.leads });
+  const newLeads = board?.leads.filter((x) => x.stage === "new").length ?? 0;
 
   return (
     <nav aria-label={t.label} className={cn("flex h-full flex-col bg-ink-900", className)}>
@@ -63,6 +67,7 @@ export function AdminSidebar({
                         label={t.items[item.key]}
                         href={href}
                         active={active}
+                        badge={item.key === "leads" ? newLeads : undefined}
                         soonLabel={t.soon}
                         onNavigate={onNavigate}
                       />

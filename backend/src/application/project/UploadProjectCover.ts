@@ -2,17 +2,10 @@ import { PROJECT_LIMITS, type Project } from "../../domain/project/Project";
 import type { ProjectRepository } from "../../domain/project/ProjectRepository";
 import { NotFoundError, ValidationError } from "../../domain/shared/DomainError";
 import type { FileStorage } from "../../domain/shared/FileStorage";
+import { imageExtension } from "../shared/validate";
 
 export interface UploadedFile {
   data: Uint8Array;
-}
-
-/** Detects the real type from the first bytes — the client's MIME type and file name are not trusted. */
-function imageExtension(data: Uint8Array): "png" | "jpg" | null {
-  const png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-  if (png.every((b, i) => data[i] === b)) return "png";
-  if (data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) return "jpg";
-  return null;
 }
 
 /** "Replace cover" — PNG / JPG up to 5 MB. The old file is deleted. */

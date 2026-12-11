@@ -55,7 +55,7 @@ export class GetDashboard {
     const range: DayRange = { from: addDays(to, -(days - 1)), to, timeZone };
     const previousRange: DayRange = { from: addDays(range.from, -days), to: addDays(range.from, -1), timeZone };
 
-    const showLeads = can(role, "leads", "view");
+    const showLeads = can({ role }, "leads", "view");
     const [total, previous, bySource, daily, awaitingReply, recentLeads] = await Promise.all([
       this.leads.countCreated(range),
       this.leads.countCreated(previousRange),

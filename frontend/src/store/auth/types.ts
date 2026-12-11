@@ -20,8 +20,11 @@ export interface PublicUser {
   name: string;
   email: string;
   role: UserRole;
+  /** Editors only: narrower content access (null = the role's default). */
+  scope: Area[] | null;
   status: "active" | "disabled";
   lastLoginAt: string | null;
+  lastSeenAt: string | null;
   createdAt: string;
 }
 
@@ -35,4 +38,18 @@ export interface LoginRequest {
   email: string;
   password: string;
   remember: boolean;
+}
+
+/** Response of GET /api/auth/invite. */
+export interface InviteInfo {
+  email: string;
+  role: "admin" | "editor" | "viewer";
+  invitedByName: string;
+  expiresAt: string;
+}
+
+export interface AcceptInviteRequest {
+  token: string;
+  name: string;
+  password: string;
 }

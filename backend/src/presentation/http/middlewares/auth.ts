@@ -11,7 +11,7 @@ export const requireAuth: RequestHandler = (req, _res, next) => {
 export function requirePermission(area: Area, access: Access): RequestHandler {
   return (req, _res, next) => {
     if (!req.isAuthenticated()) throw new UnauthorizedError("Please sign in.", "unauthenticated");
-    if (!can(req.user.role, area, access)) {
+    if (!can(req.user, area, access)) {
       throw new ForbiddenError("Your role can't do this.", "forbidden");
     }
     next();

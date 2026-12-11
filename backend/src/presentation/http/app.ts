@@ -1,12 +1,18 @@
 import cors from "cors";
 import express from "express";
+import swaggerUi from "swagger-ui-express";
 import { env } from "../../config/env";
 import type { Container } from "../../container";
+import { openApiDocument } from "./openapi";
 import { sessionMiddleware } from "./auth/session";
+import { requireAuth } from "./middlewares/auth";
 import { errorHandler, notFound } from "./middlewares/errorHandler";
 import { authRoutes } from "./routes/authRoutes";
 import { dashboardRoutes } from "./routes/dashboardRoutes";
 import { leadRoutes } from "./routes/leadRoutes";
+import { teamRoutes } from "./routes/teamRoutes";
+import { clientRoutes } from "./routes/clientRoutes";
+import { postRoutes } from "./routes/postRoutes";
 import { projectRoutes } from "./routes/projectRoutes";
 
 export function createApp(container: Container) {
@@ -22,9 +28,17 @@ export function createApp(container: Container) {
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, db: container.dataSource.isInitialized });
   });
+  // API docs — open in dev; in production only for signed-in users.
+  const docsGuard = env.isProduction ? [requireAuth] : [];
+  app.get("/api/docs.json", ...docsGuard, (_req, res) => void res.json(openApiDocument));
+  app.use("/api/docs", ...docsGuard, swaggerUi.serve, swaggerUi.setup(openApiDocument, { customSiteTitle: "Lextago API", swaggerOptions: { persistAuthorization: true } }));
+
   app.use("/api/auth", authRoutes(container.controllers.auth, container.passport));
   app.use("/api/leads", leadRoutes(container.controllers.lead));
   app.use("/api/projects", projectRoutes(container.controllers.project));
+  app.use("/api/posts", postRoutes(container.controllers.post));
+  app.use("/api/clients", clientRoutes(container.controllers.client));
+  app.use("/api/team", teamRoutes(container.controllers.team));
   app.use("/api/dashboard", dashboardRoutes(container.controllers.dashboard));
   // public — uploaded images (covers are shown on the site); random names, no listing
   app.use(

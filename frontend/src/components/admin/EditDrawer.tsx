@@ -33,7 +33,8 @@ export function EditDrawer({
     if (!open) return;
     const trigger = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    // a handled Esc (an open dropdown inside closes first) must not also close the panel
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !e.defaultPrevented && close();
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);

@@ -4,6 +4,22 @@ import { GetCurrentUser } from "./application/auth/GetCurrentUser";
 import { RequestPasswordReset } from "./application/auth/RequestPasswordReset";
 import { ResetPassword } from "./application/auth/ResetPassword";
 import { GetDashboard } from "./application/dashboard/GetDashboard";
+import {
+  CreateClient,
+  DeleteClient,
+  ListClients,
+  RemoveClientLogo,
+  ReorderClients,
+  UpdateClient,
+  UploadClientLogo,
+} from "./application/client/ClientUseCases";
+import { PostProjects } from "./application/post/postProject";
+import { CreatePost } from "./application/post/CreatePost";
+import { DeletePost } from "./application/post/DeletePost";
+import { GetPost } from "./application/post/GetPost";
+import { ListPosts } from "./application/post/ListPosts";
+import { UpdatePost } from "./application/post/UpdatePost";
+import { RemovePostCover, UploadPostCover, UploadPostImage } from "./application/post/UploadPostImages";
 import { CreateProject } from "./application/project/CreateProject";
 import { DeleteProject } from "./application/project/DeleteProject";
 import { GetProject } from "./application/project/GetProject";
@@ -11,38 +27,64 @@ import { ListProjects } from "./application/project/ListProjects";
 import { ReorderProjects } from "./application/project/ReorderProjects";
 import { UpdateProject } from "./application/project/UpdateProject";
 import { RemoveProjectCover, UploadProjectCover } from "./application/project/UploadProjectCover";
+import { AddLead } from "./application/lead/AddLead";
 import { CreateLead } from "./application/lead/CreateLead";
+import { DeleteLead } from "./application/lead/DeleteLead";
 import { ListLeads } from "./application/lead/ListLeads";
 import { MoveLeadStage } from "./application/lead/MoveLeadStage";
+import { UpdateLead } from "./application/lead/UpdateLead";
+import { AcceptInvite, VerifyInvite } from "./application/team/AcceptInvite";
+import { GetRolesMatrix } from "./application/team/GetRolesMatrix";
+import { InviteMember } from "./application/team/InviteMember";
+import { ListActivity } from "./application/team/ListActivity";
+import { ListMembers } from "./application/team/ListMembers";
+import { ListInvites, ResendInvite, RevokeInvite } from "./application/team/ManageInvites";
+import { RemoveMember } from "./application/team/RemoveMember";
+import { UpdateMember } from "./application/team/UpdateMember";
 import { CreateUser } from "./application/user/CreateUser";
 import { SeedInitialUser } from "./application/user/SeedInitialUser";
 import { env } from "./config/env";
+import { ConsoleInviteLinkSender } from "./infrastructure/auth/ConsoleInviteLinkSender";
 import { ConsoleResetLinkSender } from "./infrastructure/auth/ConsoleResetLinkSender";
 import { CryptoTokenService } from "./infrastructure/auth/CryptoTokenService";
 import { PgSessionRevoker } from "./infrastructure/auth/PgSessionRevoker";
 import { ScryptPasswordHasher } from "./infrastructure/auth/ScryptPasswordHasher";
 import { createSessionStore } from "./infrastructure/auth/sessionStore";
+import { TypeOrmClientRepository } from "./infrastructure/repositories/TypeOrmClientRepository";
+import { TypeOrmPostRepository } from "./infrastructure/repositories/TypeOrmPostRepository";
 import { TypeOrmProjectRepository } from "./infrastructure/repositories/TypeOrmProjectRepository";
 import { LocalFileStorage } from "./infrastructure/storage/LocalFileStorage";
 import { R2FileStorage } from "./infrastructure/storage/R2FileStorage";
 import { TypeOrmLeadRepository } from "./infrastructure/repositories/TypeOrmLeadRepository";
+import { TypeOrmInviteRepository } from "./infrastructure/repositories/TypeOrmInviteRepository";
+import { TypeOrmTeamActivityRepository } from "./infrastructure/repositories/TypeOrmTeamActivityRepository";
 import { TypeOrmPasswordResetRepository } from "./infrastructure/repositories/TypeOrmPasswordResetRepository";
 import { TypeOrmUserRepository } from "./infrastructure/repositories/TypeOrmUserRepository";
 import { createPassport } from "./presentation/http/auth/passport";
 import { AuthController } from "./presentation/http/controllers/AuthController";
 import { DashboardController } from "./presentation/http/controllers/DashboardController";
+import { ClientController } from "./presentation/http/controllers/ClientController";
+import { PostController } from "./presentation/http/controllers/PostController";
 import { ProjectController } from "./presentation/http/controllers/ProjectController";
+import { TeamController } from "./presentation/http/controllers/TeamController";
 import { LeadController } from "./presentation/http/controllers/LeadController";
 
 /** Composition root — the only place that knows concrete implementations. */
 export function buildContainer(dataSource: DataSource) {
   const leadRepository = new TypeOrmLeadRepository(dataSource);
   const projectRepository = new TypeOrmProjectRepository(dataSource);
+  const postRepository = new TypeOrmPostRepository(dataSource);
+  const postProjects = new PostProjects(projectRepository);
+  const clientRepository = new TypeOrmClientRepository(dataSource);
   const storage = env.r2 ? new R2FileStorage(env.r2) : new LocalFileStorage(env.uploadDir);
   const userRepository = new TypeOrmUserRepository(dataSource);
   const passwordResetRepository = new TypeOrmPasswordResetRepository(dataSource);
+  const inviteRepository = new TypeOrmInviteRepository(dataSource);
+  const activityRepository = new TypeOrmTeamActivityRepository(dataSource);
   const hasher = new ScryptPasswordHasher();
   const tokens = new CryptoTokenService();
+  const sessions = new PgSessionRevoker(dataSource);
+  const inviteSender = new ConsoleInviteLinkSender(env.appUrl);
 
   const createUser = new CreateUser(userRepository, hasher);
   const useCases = {
@@ -59,7 +101,7 @@ export function buildContainer(dataSource: DataSource) {
       passwordResetRepository,
       tokens,
       hasher,
-      new PgSessionRevoker(dataSource),
+      sessions,
     ),
     createUser,
     seedInitialUser: new SeedInitialUser(userRepository, createUser),
@@ -75,6 +117,9 @@ export function buildContainer(dataSource: DataSource) {
         new CreateLead(leadRepository),
         new ListLeads(leadRepository),
         new MoveLeadStage(leadRepository),
+        new AddLead(leadRepository),
+        new UpdateLead(leadRepository),
+        new DeleteLead(leadRepository),
       ),
       project: new ProjectController({
         list: new ListProjects(projectRepository),
@@ -86,8 +131,43 @@ export function buildContainer(dataSource: DataSource) {
         uploadCover: new UploadProjectCover(projectRepository, storage),
         removeCover: new RemoveProjectCover(projectRepository, storage),
       }),
+      post: new PostController({
+        list: new ListPosts(postRepository, postProjects),
+        get: new GetPost(postRepository, postProjects),
+        create: new CreatePost(postRepository, postProjects),
+        update: new UpdatePost(postRepository, postProjects),
+        remove: new DeletePost(postRepository, storage),
+        uploadImage: new UploadPostImage(storage),
+        uploadCover: new UploadPostCover(postRepository, storage, postProjects),
+        removeCover: new RemovePostCover(postRepository, storage, postProjects),
+      }),
+      client: new ClientController({
+        list: new ListClients(clientRepository),
+        create: new CreateClient(clientRepository),
+        update: new UpdateClient(clientRepository),
+        remove: new DeleteClient(clientRepository, storage),
+        reorder: new ReorderClients(clientRepository),
+        uploadLogo: new UploadClientLogo(clientRepository, storage),
+        removeLogo: new RemoveClientLogo(clientRepository, storage),
+      }),
       dashboard: new DashboardController(new GetDashboard(leadRepository)),
-      auth: new AuthController(useCases.requestPasswordReset, useCases.resetPassword),
+      auth: new AuthController(
+        useCases.requestPasswordReset,
+        useCases.resetPassword,
+        new VerifyInvite(inviteRepository, tokens),
+        new AcceptInvite(userRepository, inviteRepository, activityRepository, tokens, createUser),
+      ),
+      team: new TeamController({
+        listMembers: new ListMembers(userRepository, inviteRepository),
+        updateMember: new UpdateMember(userRepository, inviteRepository, activityRepository, sessions),
+        removeMember: new RemoveMember(userRepository, activityRepository, sessions),
+        listInvites: new ListInvites(inviteRepository),
+        invite: new InviteMember(userRepository, inviteRepository, activityRepository, tokens, inviteSender),
+        resendInvite: new ResendInvite(inviteRepository, activityRepository, tokens, inviteSender),
+        revokeInvite: new RevokeInvite(inviteRepository, activityRepository),
+        roles: new GetRolesMatrix(),
+        activity: new ListActivity(activityRepository),
+      }),
     },
   };
 }

@@ -1,7 +1,11 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { env } from "../../config/env";
+import { InviteSchema } from "./schemas/InviteSchema";
+import { TeamActivitySchema } from "./schemas/TeamActivitySchema";
 import { LeadSchema } from "./schemas/LeadSchema";
+import { ClientSchema } from "./schemas/ClientSchema";
+import { PostSchema } from "./schemas/PostSchema";
 import { ProjectSchema } from "./schemas/ProjectSchema";
 import { PasswordResetSchema } from "./schemas/PasswordResetSchema";
 import { UserSchema } from "./schemas/UserSchema";
@@ -11,7 +15,7 @@ import path from "node:path";
 export const AppDataSource = new DataSource({
   type: "postgres",
   url: env.databaseUrl,
-  entities: [LeadSchema, UserSchema, PasswordResetSchema, ProjectSchema],
+  entities: [LeadSchema, UserSchema, PasswordResetSchema, ProjectSchema, PostSchema, ClientSchema, InviteSchema, TeamActivitySchema],
   migrations: [path.join(__dirname, "migrations", "*.{ts,js}")], // new files are picked up automatically
   synchronize: false, // schema changes go through migrations only
   migrationsRun: true, // apply pending migrations on boot

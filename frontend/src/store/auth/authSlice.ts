@@ -21,6 +21,7 @@ export const authSlice = createSlice({
     };
     builder
       .addMatcher(authApi.endpoints.login.matchFulfilled, setSession)
+      .addMatcher(authApi.endpoints.acceptInvite.matchFulfilled, setSession)
       .addMatcher(authApi.endpoints.me.matchFulfilled, setSession)
       .addMatcher(authApi.endpoints.me.matchRejected, (state, { meta }) => {
         if (!meta.condition) state.session = null;

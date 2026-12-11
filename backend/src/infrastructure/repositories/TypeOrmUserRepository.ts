@@ -1,6 +1,6 @@
-import type { DataSource, Repository } from "typeorm";
-import type { NewUser, User } from "../../domain/user/User";
-import type { UserRepository } from "../../domain/user/UserRepository";
+import { ILike, type DataSource, type Repository } from "typeorm";
+import type { NewUser, User, UserStatus } from "../../domain/user/User";
+import type { MemberPatch, UserRepository } from "../../domain/user/UserRepository";
 import { UserSchema } from "../database/schemas/UserSchema";
 
 export class TypeOrmUserRepository implements UserRepository {
@@ -12,6 +12,35 @@ export class TypeOrmUserRepository implements UserRepository {
 
   count(): Promise<number> {
     return this.repo.count();
+  }
+
+  async list(filter: { search?: string; status?: UserStatus } = {}): Promise<User[]> {
+    const like = filter.search ? `%${filter.search.replace(/[\\%_]/g, "\\$&")}%` : null;
+    const status = filter.status ? { status: filter.status } : {}; // never put `undefined` in a where (TypeORM 1.x)
+    const where = like
+      ? [
+          { ...status, name: ILike(like) },
+          { ...status, email: ILike(like) },
+        ]
+      : status;
+    return this.repo.find({ where, order: { createdAt: "ASC", id: "ASC" } });
+  }
+
+  countActive(): Promise<number> {
+    return this.repo.countBy({ status: "active" });
+  }
+
+  async updateMember(id: string, patch: MemberPatch): Promise<User | null> {
+    if (Object.keys(patch).length > 0) await this.repo.update({ id }, patch);
+    return this.findById(id);
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.repo.delete({ id });
+  }
+
+  async touchLastSeen(id: string, at: Date): Promise<void> {
+    await this.repo.update({ id }, { lastSeenAt: at });
   }
 
   create(data: NewUser): Promise<User> {
@@ -44,7 +73,7 @@ export class TypeOrmUserRepository implements UserRepository {
   }
 
   async recordSuccessfulLogin(id: string, at: Date): Promise<void> {
-    await this.repo.update({ id }, { lastLoginAt: at, failedLoginCount: 0, lockedUntil: null });
+    await this.repo.update({ id }, { lastLoginAt: at, lastSeenAt: at, failedLoginCount: 0, lockedUntil: null });
   }
 
   async updatePassword(id: string, passwordHash: string): Promise<void> {

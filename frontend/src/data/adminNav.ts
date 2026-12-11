@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from "react";
 import {
   BagIcon,
+  BuildingIcon,
   FileTextIcon,
   FolderIcon,
   GridIcon,
@@ -36,7 +37,7 @@ export const adminNav: Array<{ group: GroupKey; items: AdminNavItem[] }> = [
     group: "overview",
     items: [
       { key: "dashboard", area: "dashboard", icon: GridIcon, href: adminPaths.home, exact: true },
-      { key: "leads", area: "leads", icon: InboxIcon },
+      { key: "leads", area: "leads", icon: InboxIcon, href: adminPaths.leads },
       { key: "fastworkOrders", area: "fastworkOrders", icon: BagIcon },
     ],
   },
@@ -44,8 +45,9 @@ export const adminNav: Array<{ group: GroupKey; items: AdminNavItem[] }> = [
     group: "content",
     items: [
       { key: "projects", area: "projects", icon: FolderIcon, href: adminPaths.projects },
+      { key: "clients", area: "projects", icon: BuildingIcon, href: adminPaths.clients },
       { key: "services", area: "services", icon: PriceTagIcon },
-      { key: "blog", area: "blog", icon: FileTextIcon },
+      { key: "blog", area: "blog", icon: FileTextIcon, href: adminPaths.blog },
       { key: "testimonials", area: "testimonialsFaq", icon: QuoteIcon },
       { key: "faq", area: "testimonialsFaq", icon: HelpIcon },
       { key: "media", area: "media", icon: ImageIcon },
@@ -54,7 +56,7 @@ export const adminNav: Array<{ group: GroupKey; items: AdminNavItem[] }> = [
   {
     group: "system",
     items: [
-      { key: "team", area: "team", icon: UsersIcon },
+      { key: "team", area: "team", icon: UsersIcon, href: adminPaths.team },
       { key: "settings", icon: SettingsIcon, href: adminPaths.settings },
     ],
   },

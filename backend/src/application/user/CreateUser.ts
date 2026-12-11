@@ -1,5 +1,6 @@
 import type { PasswordHasher } from "../../domain/auth/PasswordHasher";
 import { ConflictError, ValidationError } from "../../domain/shared/DomainError";
+import type { Area } from "../../domain/user/permissions";
 import { isUserRole, normalizeEmail, type User } from "../../domain/user/User";
 import type { UserRepository } from "../../domain/user/UserRepository";
 import { EMAIL_RE, password, text } from "../shared/validate";
@@ -10,6 +11,8 @@ export interface CreateUserInput {
   email?: unknown;
   password?: unknown;
   role?: unknown;
+  /** Already validated by the caller (see parseScope). Editors only. */
+  scope?: Area[] | null;
 }
 
 /** Adds an admin user. Used by the `user:create` CLI now; by "Invite member" later. */
@@ -30,6 +33,6 @@ export class CreateUser {
 
     if (await this.users.findByEmail(email)) throw new ConflictError("A user with this email already exists.");
 
-    return this.users.create({ name, email, role: input.role, passwordHash: await this.hasher.hash(plain) });
+    return this.users.create({ name, email, role: input.role, scope: input.scope ?? null, passwordHash: await this.hasher.hash(plain) });
   }
 }
