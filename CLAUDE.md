@@ -69,7 +69,7 @@ Or set `INITIAL_USER_EMAIL` + `INITIAL_USER_PASSWORD` (+ optional `INITIAL_USER_
 - Secrets: **one GitHub secret `BACKEND_ENV`** = the entire env file (template: `.env.production.example`, includes POSTGRES_*, SESSION_SECRET, R2_*, APP_URL, FRONTEND_PORT…). The deploy job writes it to `$RUNNER_TEMP`, passes it as `--env-file`/`ENV_FILE`, then deletes it. Postgres isn't published; the frontend port (`FRONTEND_PORT`, default 4001) is — put a TLS reverse proxy in front (session cookie is `secure` in production).
 - Postgres also joins the Docker network **`lextago-db`** (fixed name), which the public site's prod stack (LextaGo repo) joins as external to reach it — keep it when editing `docker-compose.prod.yml`; deploy the CMS before the site.
 - CI runs `npx next typegen` before `tsc` (route types like `LayoutProps` only exist after typegen/build).
-- Runner needs: Docker + compose plugin, runner user in the `docker` group, Node is fetched by `setup-node`. Migrations run on backend boot.
+- Runner needs only Docker + compose plugin and the runner user in the `docker` group: lint/typecheck run inside `node:26-alpine` via `docker build -f -` (no `setup-node` — the host lacked `libatomic.so.1`). Migrations run on backend boot.
 
 ### 1b. Backend architecture (clean architecture, TypeORM)
 
