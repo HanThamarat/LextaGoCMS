@@ -1,0 +1,31 @@
+# Shared Postgres for the CMS (LextaGoCMS) and the public site (LextaGo). KEEP THIS FILE AND ensure.sh
+# IDENTICAL IN BOTH REPOS: either deploy starts this stack via db/ensure.sh, so if the two copies differ,
+# every deploy recreates the DB container.
+# Apps reach it as host "postgres" on the external network "lextago-db"; data lives in volume "lextago_pgdata".
+name: lextago-db
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks: [lextago-db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  lextago-db:
+    external: true # created by db/ensure.sh
+
+volumes:
+  pgdata:
+    external: true # created by db/ensure.sh; same volume the CMS stack used before (lextago_pgdata)
+    name: lextago_pgdata

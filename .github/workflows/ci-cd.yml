@@ -70,6 +70,8 @@ jobs:
           umask 077
           printf '%s\n' "$BACKEND_ENV" > "$RUNNER_TEMP/lextago.env"
           echo "ENV_FILE=$RUNNER_TEMP/lextago.env" >> "$GITHUB_ENV"
+      - name: Ensure shared Postgres (lextago-db stack)
+        run: bash db/ensure.sh "$ENV_FILE"
       - name: Deploy
         env:
           IMAGE_TAG: ${{ github.sha }}
