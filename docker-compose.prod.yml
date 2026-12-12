@@ -1,25 +1,10 @@
 # Production stack, deployed by .github/workflows/ci-cd.yml on the self-hosted runner.
+# Postgres is NOT here: it is the shared "lextago-db" stack (db/docker-compose.yml, started by db/ensure.sh).
 # Secrets come from the GitHub secret BACKEND_ENV (the whole .env, written to a temp file at deploy) — never in git.
-# Locally: ENV_FILE=./my.env docker compose --env-file ./my.env -f docker-compose.prod.yml up -d
+# Locally: db/ensure.sh ./my.env && ENV_FILE=./my.env docker compose --env-file ./my.env -f docker-compose.prod.yml up -d
 name: lextago
 
 services:
-  postgres:
-    image: postgres:18-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
-    volumes:
-      - pgdata:/var/lib/postgresql
-    networks: [default, lextago-db] # lextago-db: shared with the public site's backend (LextaGo repo)
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
   backend:
     build:
       context: ./backend
@@ -35,15 +20,13 @@ services:
       UPLOAD_DIR: /app/uploads
     volumes:
       - uploads:/app/uploads # only used when STORAGE_DRIVER=local
+    networks: [default, lextago-db] # lextago-db: the shared Postgres
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/health || exit 1"]
       interval: 10s
       timeout: 5s
       start_period: 30s
       retries: 6
-    depends_on:
-      postgres:
-        condition: service_healthy
 
   frontend:
     build:
@@ -61,8 +44,7 @@ services:
 
 networks:
   lextago-db:
-    name: lextago-db # fixed name so the site stack (LextaGo) can join it as an external network
+    external: true # created by db/ensure.sh
 
 volumes:
-  pgdata:
   uploads:

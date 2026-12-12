@@ -1,11 +1,15 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { DURATION, EASE_OUT_EXPO } from "@/lib/motion";
 import { CheckIcon } from "./Icon";
+
+/** true in the browser, false while prerendering — the menu portals into `document.body`, which only exists client-side. */
+const noopSubscribe = () => () => {};
+const useIsClient = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
 
 export interface SelectOption<V extends string = string> {
   value: V;
@@ -74,6 +78,7 @@ export function SelectMenu<V extends string>({
   const listId = `${triggerId}-list`;
   const optionId = (i: number) => `${triggerId}-opt-${i}`;
 
+  const isClient = useIsClient();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [pos, setPos] = useState<MenuPosition | null>(null);
@@ -237,7 +242,7 @@ export function SelectMenu<V extends string>({
         {children(selected, open)}
       </button>
 
-      {createPortal(
+      {isClient && createPortal(
         <AnimatePresence>
           {open && pos && (
             <motion.ul
