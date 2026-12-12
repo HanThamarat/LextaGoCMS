@@ -1,5 +1,5 @@
 import { api } from "../api";
-import type { LoginRequest, Session } from "./types";
+import type { AcceptInviteRequest, InviteInfo, LoginRequest, Session } from "./types";
 
 export const authApi = api.injectEndpoints({
   endpoints: (build) => ({
@@ -31,6 +31,22 @@ export const authApi = api.injectEndpoints({
     forgotPassword: build.mutation<{ ok: true }, { email: string; locale: string }>({
       query: (body) => ({ url: "/auth/forgot-password", method: "POST", body }),
     }),
+    /** public — who a team-invite link is for (400 `invalid_invite_token` when it can't be used). */
+    verifyInvite: build.query<InviteInfo, string>({
+      query: (token) => ({ url: "/auth/invite", params: { token } }),
+    }),
+    /** Creates the account and signs the new member in. */
+    acceptInvite: build.mutation<Session, AcceptInviteRequest>({
+      query: (body) => ({ url: "/auth/accept-invite", method: "POST", body }),
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled;
+          dispatch(authApi.util.upsertQueryData("me", undefined, data));
+        } catch {
+          // invalid link / weak password — the form reads the error from the mutation state
+        }
+      },
+    }),
     resetPassword: build.mutation<{ ok: true }, { token: string; password: string }>({
       query: (body) => ({ url: "/auth/reset-password", method: "POST", body }),
     }),
@@ -43,4 +59,6 @@ export const {
   useLogoutMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
+  useVerifyInviteQuery,
+  useAcceptInviteMutation,
 } = authApi;

@@ -1,5 +1,5 @@
 import type { DataSource, FindOptionsWhere, Repository } from "typeorm";
-import { LEAD_SOURCES, type Lead, type LeadSource, type LeadStage, type NewLead } from "../../domain/lead/Lead";
+import { LEAD_SOURCES, type Lead, type LeadPatch, type LeadSource, type LeadStage, type NewLead } from "../../domain/lead/Lead";
 import type { LeadFilter, LeadRepository } from "../../domain/lead/LeadRepository";
 import type { DayRange } from "../../domain/shared/DayRange";
 import { LeadSchema } from "../database/schemas/LeadSchema";
@@ -26,13 +26,37 @@ export class TypeOrmLeadRepository implements LeadRepository {
     if (filter.stage) where.stage = filter.stage;
     return this.repo.find({
       where,
-      order: { createdAt: "DESC" },
+      order: { position: "ASC", createdAt: "DESC" },
     });
   }
 
-  async updateStage(id: string, stage: LeadStage): Promise<Lead | null> {
-    const { affected } = await this.repo.update({ id }, { stage });
-    return affected ? this.findById(id) : null;
+  async update(id: string, patch: LeadPatch): Promise<Lead | null> {
+    if (Object.keys(patch).length) {
+      const { affected } = await this.repo.update({ id }, patch);
+      if (!affected) return null;
+    }
+    return this.findById(id);
+  }
+
+  async delete(id: string): Promise<boolean> {
+    const { affected } = await this.repo.delete({ id });
+    return !!affected;
+  }
+
+  async findIdsByStage(stage: LeadStage): Promise<string[]> {
+    const rows = await this.repo.find({
+      select: { id: true },
+      where: { stage },
+      order: { position: "ASC", createdAt: "DESC" },
+    });
+    return rows.map((r) => r.id);
+  }
+
+  async placeInStage(stage: LeadStage, ids: string[]): Promise<void> {
+    await this.repo.manager.transaction(async (m) => {
+      const repo = m.getRepository(LeadSchema);
+      for (const [position, id] of ids.entries()) await repo.update({ id }, { stage, position });
+    });
   }
 
   findRecent(limit: number): Promise<Lead[]> {

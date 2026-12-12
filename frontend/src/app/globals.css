@@ -209,3 +209,127 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ── Blog editor / article body (TipTap) ────────────────────────────
+   One stylesheet for the admin editor; the public article can reuse `.post-prose`. Tokens only. */
+@layer components {
+  .post-prose {
+    @apply text-body-l text-ink-300 outline-none;
+    overflow-wrap: anywhere;
+  }
+  .post-prose > * + * {
+    @apply mt-5;
+  }
+  .post-prose p {
+    min-height: 1lh;
+  }
+  .post-prose strong {
+    @apply font-semibold text-paper-50;
+  }
+  .post-prose em {
+    font-style: italic;
+  }
+  .post-prose a {
+    @apply text-indigo-300 underline decoration-indigo-300/50 underline-offset-4 transition-colors hover:text-indigo-100;
+    cursor: pointer;
+  }
+  .post-prose h1 {
+    @apply text-h2 mt-10 text-paper-50;
+  }
+  .post-prose h2 {
+    @apply text-h3 mt-9 text-paper-50;
+  }
+  .post-prose h3 {
+    @apply text-h4 mt-8 text-paper-50;
+  }
+  .post-prose ul,
+  .post-prose ol {
+    @apply flex flex-col gap-2 pl-6;
+  }
+  .post-prose ul {
+    list-style: none;
+  }
+  .post-prose ul > li {
+    @apply relative;
+  }
+  .post-prose ul > li::before {
+    content: "";
+    @apply absolute top-[0.7em] -left-5 size-1.5 rounded-full bg-lime-400;
+  }
+  .post-prose ol {
+    list-style: decimal;
+  }
+  .post-prose ol > li::marker {
+    @apply text-lime-400;
+  }
+  .post-prose li > p {
+    min-height: 0;
+  }
+  .post-prose li > * + * {
+    @apply mt-2;
+  }
+  .post-prose blockquote {
+    @apply border-l-2 border-lime-400 pl-5 text-paper-50;
+    font-style: italic;
+  }
+  .post-prose hr {
+    @apply my-8 border-0 border-t border-ink-700;
+  }
+  .post-prose code:not(pre code) {
+    @apply rounded-sm bg-ink-800 px-1.5 py-0.5 text-mono-tag text-lime-300;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .post-prose [data-text-align="center"] {
+    text-align: center;
+  }
+  .post-prose [data-text-align="right"] {
+    text-align: right;
+  }
+  .post-prose p.is-editor-empty:first-child::before,
+  .post-prose p.is-empty::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-ink-500;
+  }
+  .post-prose ::selection {
+    @apply bg-indigo-500/40;
+  }
+  .post-prose .ProseMirror-selectednode {
+    outline: none;
+  }
+
+  /* syntax colours (lowlight / highlight.js classes) */
+  .code-card .hljs-comment,
+  .code-card .hljs-quote {
+    @apply text-ink-400;
+  }
+  .code-card .hljs-keyword,
+  .code-card .hljs-selector-tag,
+  .code-card .hljs-literal {
+    @apply text-indigo-300;
+  }
+  .code-card .hljs-string,
+  .code-card .hljs-regexp,
+  .code-card .hljs-attr {
+    @apply text-mint-500;
+  }
+  .code-card .hljs-number,
+  .code-card .hljs-built_in {
+    @apply text-amber-500;
+  }
+  .code-card .hljs-title,
+  .code-card .hljs-function,
+  .code-card .hljs-name {
+    @apply text-lime-300;
+  }
+  .code-card .hljs-type,
+  .code-card .hljs-class .hljs-title,
+  .code-card .hljs-variable,
+  .code-card .hljs-property {
+    @apply text-coral-500;
+  }
+  .code-card .hljs-punctuation,
+  .code-card .hljs-operator {
+    @apply text-ink-200;
+  }
+}

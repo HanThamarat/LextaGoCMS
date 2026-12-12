@@ -51,9 +51,9 @@ export function DashboardView({ locale, t }: { locale: Locale; t: Dictionary["ad
         <div className="flex items-center justify-between gap-4">
           <InlineSelect
             label={d.rangeLabel}
-            value={days}
-            onChange={(e) => setDays(Number(e.target.value) as DashboardRange)}
-            options={DASHBOARD_RANGES.map((r) => ({ value: r, label: d.ranges[r] }))}
+            value={String(days)}
+            onValueChange={(v) => setDays(Number(v) as DashboardRange)}
+            options={DASHBOARD_RANGES.map((r) => ({ value: String(r), label: d.ranges[r] }))}
           />
         </div>
 

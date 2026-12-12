@@ -6,6 +6,8 @@ export interface Column<T> {
   header: string;
   cell: (row: T) => ReactNode;
   className?: string;
+  /** Keep the header for screen readers only (e.g. a row-actions column). */
+  hideHeader?: boolean;
 }
 
 /** Plain admin table (Figma "Recent leads & briefs"): mono uppercase headers, hairline rows, scrolls on small screens. */
@@ -35,7 +37,7 @@ export function DataTable<T>({
                 scope="col"
                 className={cn("pb-4 text-mono-tag font-normal text-ink-400", c.className)}
               >
-                {c.header}
+                {c.hideHeader ? <span className="sr-only">{c.header}</span> : c.header}
               </th>
             ))}
           </tr>

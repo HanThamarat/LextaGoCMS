@@ -14,11 +14,12 @@ export const LeadSchema = new EntitySchema<Lead>({
     stage: { type: "enum", enum: LEAD_STAGES, enumName: "lead_stage", default: "new" },
     budget: { type: "integer", nullable: true },
     notes: { type: "text", nullable: true },
+    position: { type: "integer", default: 0 },
     createdAt: { name: "created_at", type: "timestamptz", createDate: true },
     updatedAt: { name: "updated_at", type: "timestamptz", updateDate: true },
   },
   indices: [
-    { name: "IDX_leads_stage", columns: ["stage"] },
+    { name: "IDX_leads_stage_position", columns: ["stage", "position"] },
     { name: "IDX_leads_created_at", columns: ["createdAt"] },
   ],
 });

@@ -8,7 +8,7 @@ import {
   type ProjectContent,
 } from "../../domain/project/Project";
 import { ValidationError } from "../../domain/shared/DomainError";
-import { has, localized, text } from "../shared/validate";
+import { has, localized, optionalLink, text } from "../shared/validate";
 
 export type ProjectInput = Partial<Record<keyof ProjectContent, unknown>>;
 
@@ -43,7 +43,7 @@ export function parseProjectInput(input: ProjectInput, current?: Project): Parti
     }
   }
   if (sent("tags")) out.tags = parseTags(input.tags);
-  if (sent("link")) out.link = parseLink(input.link);
+  if (sent("link")) out.link = optionalLink(input.link, L.link);
 
   if (sent("accent")) {
     if (input.accent === undefined && creating) out.accent = "indigo";
@@ -80,15 +80,3 @@ function parseTags(value: unknown): string[] {
 }
 
 /** Empty → null. "figma.com/…" gets https:// added. Only http(s) links are allowed. */
-function parseLink(value: unknown): string | null {
-  const raw = text(value, L.link);
-  if (!raw) return null;
-  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : `https://${raw}`;
-  try {
-    const url = new URL(withScheme);
-    if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error();
-    return url.toString();
-  } catch {
-    throw new ValidationError("Please enter a valid link.", "invalid_link");
-  }
-}

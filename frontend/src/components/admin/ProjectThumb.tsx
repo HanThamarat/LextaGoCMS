@@ -12,15 +12,18 @@ export function ProjectThumb({
   accent,
   className,
   sizes = "64px",
+  fit = "cover",
 }: {
   coverUrl: string | null;
-  accent: ProjectAccent;
+  /** No accent = plain placeholder (client logos). */
+  accent?: ProjectAccent;
   className?: string;
   sizes?: string;
+  fit?: "cover" | "contain";
 }) {
   return (
-    <span className={cn("relative block overflow-hidden", !coverUrl && accentCover[accent], className)}>
-      {coverUrl && <Image src={coverUrl} alt="" fill sizes={sizes} unoptimized className="object-cover" />}
+    <span className={cn("relative block overflow-hidden", !coverUrl && (accent ? accentCover[accent] : "bg-ink-800"), className)}>
+      {coverUrl && <Image src={coverUrl} alt="" fill sizes={sizes} unoptimized className={fit === "contain" ? "object-contain" : "object-cover"} />}
     </span>
   );
 }

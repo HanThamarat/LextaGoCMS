@@ -33,15 +33,13 @@ services:
     ports:
       - "4000:4000"
     volumes:
+      - ./backend/src:/app/src # live code: reloads with plain `up` too (tsx watch)
       - uploads:/app/uploads # project covers etc. (LocalFileStorage)
     depends_on:
       postgres:
         condition: service_healthy
     develop:
-      watch:
-        - action: sync
-          path: ./backend/src
-          target: /app/src
+      watch: # src is bind-mounted above; watch only handles dependency changes
         - action: rebuild
           path: ./backend/package.json
         - action: rebuild
@@ -53,18 +51,16 @@ services:
       dockerfile: Dockerfile.dev
     environment:
       API_PROXY_TARGET: http://backend:4000 # Next rewrites /api/* here (server-side)
+      WATCHPACK_POLLING: "true" # reliable file watching on bind mounts (Docker Desktop)
     ports:
       - "4001:4001"
+    volumes:
+      - ./frontend/src:/app/src # live code: reloads with plain `up` too
+      - ./frontend/public:/app/public
     depends_on:
       - backend
     develop:
-      watch:
-        - action: sync
-          path: ./frontend/src
-          target: /app/src
-        - action: sync
-          path: ./frontend/public
-          target: /app/public
+      watch: # src/public are bind-mounted above; watch handles config + dependency changes
         - action: sync+restart
           path: ./frontend/next.config.ts
           target: /app/next.config.ts
