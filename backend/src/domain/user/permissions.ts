@@ -4,6 +4,7 @@ import type { UserRole } from "./User";
 export const AREAS = [
   "dashboard",
   "leads",
+  "work",
   "fastworkOrders",
   "projects",
   "services",
@@ -24,6 +25,7 @@ const V = "view" as const;
 const MATRIX: Record<Area, Partial<Record<UserRole, Access>>> = {
   dashboard: { owner: M, admin: M, editor: V, viewer: V },
   leads: { owner: M, admin: M, viewer: V },
+  work: { owner: M, admin: M, editor: M, viewer: V },
   fastworkOrders: { owner: M, admin: M, viewer: V },
   projects: { owner: M, admin: M, editor: M, viewer: V },
   services: { owner: M, admin: M, viewer: V },

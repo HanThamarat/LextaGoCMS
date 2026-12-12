@@ -60,6 +60,21 @@ import { TypeOrmInviteRepository } from "./infrastructure/repositories/TypeOrmIn
 import { TypeOrmTeamActivityRepository } from "./infrastructure/repositories/TypeOrmTeamActivityRepository";
 import { TypeOrmPasswordResetRepository } from "./infrastructure/repositories/TypeOrmPasswordResetRepository";
 import { TypeOrmUserRepository } from "./infrastructure/repositories/TypeOrmUserRepository";
+import {
+  CreateWorkProject,
+  CreateWorkTask,
+  DeleteWorkProject,
+  DeleteWorkTask,
+  GetWorkProject,
+  ListAssignees,
+  ListWorkProjects,
+  ListWorkTasks,
+  MoveWorkTask,
+  UpdateWorkProject,
+  UpdateWorkTask,
+} from "./application/work/WorkUseCases";
+import { TypeOrmWorkRepository } from "./infrastructure/repositories/TypeOrmWorkRepository";
+import { WorkController } from "./presentation/http/controllers/WorkController";
 import { createPassport } from "./presentation/http/auth/passport";
 import { AuthController } from "./presentation/http/controllers/AuthController";
 import { DashboardController } from "./presentation/http/controllers/DashboardController";
@@ -81,6 +96,7 @@ export function buildContainer(dataSource: DataSource) {
   const passwordResetRepository = new TypeOrmPasswordResetRepository(dataSource);
   const inviteRepository = new TypeOrmInviteRepository(dataSource);
   const activityRepository = new TypeOrmTeamActivityRepository(dataSource);
+  const workRepository = new TypeOrmWorkRepository(dataSource);
   const hasher = new ScryptPasswordHasher();
   const tokens = new CryptoTokenService();
   const sessions = new PgSessionRevoker(dataSource);
@@ -149,6 +165,19 @@ export function buildContainer(dataSource: DataSource) {
         reorder: new ReorderClients(clientRepository),
         uploadLogo: new UploadClientLogo(clientRepository, storage),
         removeLogo: new RemoveClientLogo(clientRepository, storage),
+      }),
+      work: new WorkController({
+        listProjects: new ListWorkProjects(workRepository),
+        getProject: new GetWorkProject(workRepository),
+        createProject: new CreateWorkProject(workRepository, userRepository),
+        updateProject: new UpdateWorkProject(workRepository, userRepository),
+        deleteProject: new DeleteWorkProject(workRepository),
+        assignees: new ListAssignees(userRepository),
+        listTasks: new ListWorkTasks(workRepository),
+        createTask: new CreateWorkTask(workRepository, userRepository),
+        updateTask: new UpdateWorkTask(workRepository, userRepository),
+        moveTask: new MoveWorkTask(workRepository),
+        deleteTask: new DeleteWorkTask(workRepository),
       }),
       dashboard: new DashboardController(new GetDashboard(leadRepository)),
       auth: new AuthController(

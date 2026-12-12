@@ -43,7 +43,7 @@ export function Select<V extends string>({ label, options, value, onValueChange,
         aria-describedby={describedBy}
         aria-invalid={Boolean(error)}
         triggerClassName={cn(
-          "flex h-14 w-full items-center justify-between gap-3 rounded-md border border-ink-700 bg-ink-900 pr-4 pl-4 text-body-m text-paper-50",
+          "flex h-14 compact:h-9 w-full items-center justify-between gap-3 rounded-md border border-ink-700 bg-ink-900 pr-4 pl-4 compact:pr-3 compact:pl-3 text-body-m text-paper-50",
           "transition-[border-color,box-shadow] duration-200",
           "focus-visible:border-indigo-500 focus-visible:shadow-[0_0_0_4px_rgb(91_75_255/0.35)] focus-visible:outline-0",
           "aria-expanded:border-indigo-500",

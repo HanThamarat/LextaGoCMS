@@ -2,6 +2,7 @@ import type { ComponentType, SVGProps } from "react";
 import {
   BagIcon,
   BuildingIcon,
+  CalendarIcon,
   FileTextIcon,
   FolderIcon,
   GridIcon,
@@ -30,6 +31,17 @@ export interface AdminNavItem {
   /** Active for nested routes too (not for the dashboard root). */
   exact?: boolean;
 }
+
+/** Project workspace sidebar (the second workspace — see AdminSidebar's switcher). */
+export const workNav: Array<{ group: GroupKey; items: AdminNavItem[] }> = [
+  {
+    group: "work",
+    items: [
+      { key: "workProjects", area: "work", icon: FolderIcon, href: adminPaths.work, exact: false },
+      { key: "workCalendar", area: "work", icon: CalendarIcon, href: adminPaths.workCalendar, exact: true },
+    ],
+  },
+];
 
 /** Figma: Admin/Sidebar (5:1180) — groups OVERVIEW / WEBSITE CONTENT / SYSTEM. */
 export const adminNav: Array<{ group: GroupKey; items: AdminNavItem[] }> = [

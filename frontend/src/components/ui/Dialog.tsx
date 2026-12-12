@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/cn";
 import { DURATION, EASE_OUT_EXPO } from "@/lib/motion";
 import { CloseIcon } from "./Icon";
 import { IconButton } from "./IconButton";
@@ -17,6 +18,7 @@ export function Dialog({
   subtitle,
   icon,
   closeLabel,
+  size = "md",
   children,
 }: {
   open: boolean;
@@ -26,6 +28,8 @@ export function Dialog({
   /** Chip in the header, left of the title. */
   icon?: ReactNode;
   closeLabel: string;
+  /** md = 520 (forms), xl = 920 (Jira-style task modal). */
+  size?: "md" | "xl";
   children: ReactNode;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -67,11 +71,11 @@ export function Dialog({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ duration: DURATION.base, ease: EASE_OUT_EXPO }}
-            className="relative flex max-h-full w-full max-w-[520px] flex-col rounded-xl border border-ink-600 bg-ink-950 outline-none"
+            className={cn("relative flex max-h-full w-full flex-col rounded-xl border border-ink-600 bg-ink-950 outline-none", size === "xl" ? "max-w-[920px] compact:max-w-[820px]" : "max-w-[520px] compact:max-w-[440px]")}
           >
-            <header className="flex items-start gap-4 px-7 pt-7 pb-5">
+            <header className="flex items-start gap-4 px-7 pt-7 pb-5 compact:gap-3 compact:px-5 compact:pt-4 compact:pb-3">
               {icon && (
-                <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-md bg-indigo-500/16 text-indigo-300">
+                <span aria-hidden className="grid size-11 compact:size-8 shrink-0 place-items-center rounded-md bg-indigo-500/16 text-indigo-300">
                   {icon}
                 </span>
               )}
@@ -83,7 +87,7 @@ export function Dialog({
                 <CloseIcon size={18} />
               </IconButton>
             </header>
-            <div data-lenis-prevent className="flex flex-col gap-6 overflow-y-auto overscroll-contain px-7 pb-7">
+            <div data-lenis-prevent className="flex flex-col gap-6 compact:gap-4 overflow-y-auto overscroll-contain px-7 pb-7 compact:px-5 compact:pb-5">
               {children}
             </div>
           </motion.div>

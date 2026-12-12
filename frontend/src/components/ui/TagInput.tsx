@@ -85,7 +85,7 @@ export function TagInput({
           onBlur={add}
           aria-invalid={error ? true : undefined}
           className={cn(
-            "h-12 w-full rounded-md border border-ink-700 bg-ink-900 px-4 text-body-s text-paper-50 placeholder:text-ink-400 outline-none",
+            "h-12 compact:h-9 w-full rounded-md border border-ink-700 bg-ink-900 px-4 compact:px-3 text-body-s text-paper-50 placeholder:text-ink-400 outline-none",
             "transition-[border-color,box-shadow] duration-200 focus:border-indigo-500 focus:shadow-[0_0_0_4px_rgb(91_75_255/0.35)]",
             error && "border-coral-500",
           )}

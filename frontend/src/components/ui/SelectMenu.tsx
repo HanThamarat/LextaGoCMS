@@ -15,6 +15,10 @@ export interface SelectOption<V extends string = string> {
   value: V;
   label: string;
   disabled?: boolean;
+  /** Leading icon / chip in the menu row (the trigger draws its own from `children`). */
+  icon?: ReactNode;
+  /** Muted second line under the label. */
+  hint?: string;
 }
 
 interface MenuPosition {
@@ -276,13 +280,17 @@ export function SelectMenu<V extends string>({
                     onMouseMove={() => !option.disabled && setActive(i)}
                     onClick={() => choose(i)}
                     className={cn(
-                      "flex cursor-pointer items-center justify-between gap-4 rounded-sm px-3 py-2 text-label-s whitespace-nowrap transition-colors",
+                      "flex cursor-pointer items-center gap-3 rounded-sm px-3 py-2 compact:py-1.5 text-label-s whitespace-nowrap transition-colors",
                       i === active ? "bg-indigo-500/20 text-paper-50" : "text-ink-200",
                       isSelected && "text-paper-50",
                       option.disabled && "cursor-not-allowed opacity-40",
                     )}
                   >
-                    {option.label}
+                    {option.icon && <span className="shrink-0">{option.icon}</span>}
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      {option.label}
+                      {option.hint && <span className="text-body-s font-normal text-ink-400">{option.hint}</span>}
+                    </span>
                     {isSelected && <CheckIcon size={14} className="shrink-0 text-lime-400" />}
                   </li>
                 );
