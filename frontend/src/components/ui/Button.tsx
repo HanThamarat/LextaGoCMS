@@ -31,8 +31,8 @@ const variantStyles: Record<ButtonVariant, { root: string; fill: string; chip: s
 };
 
 const sizeStyles: Record<ButtonSize, { root: string; chip: string; icon: number }> = {
-  md: { root: "h-11 gap-2.5 pl-5 pr-1.5", chip: "size-8", icon: 15 },
-  lg: { root: "h-14 gap-3 pl-6 pr-2", chip: "size-10", icon: 18 },
+  md: { root: "h-11 compact:h-8 gap-2.5 compact:gap-2 pl-5 compact:pl-4 pr-1.5", chip: "size-8 compact:size-6", icon: 15 },
+  lg: { root: "h-14 compact:h-10 gap-3 pl-6 compact:pl-5 pr-2", chip: "size-10 compact:size-7", icon: 18 },
 };
 
 type CommonProps = {
@@ -61,7 +61,7 @@ export function Button(props: ButtonProps) {
     "transition-transform duration-200 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60",
     v.root,
     s.root,
-    !arrow && !icon && "pr-6",
+    !arrow && !icon && "pr-6 compact:pr-4",
     className,
   );
 

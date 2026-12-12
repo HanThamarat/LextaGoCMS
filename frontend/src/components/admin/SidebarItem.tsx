@@ -24,7 +24,7 @@ export function SidebarItem({
   onNavigate?: () => void;
 }) {
   const classes = cn(
-    "flex h-11 items-center gap-3 rounded-md px-3 text-label-m transition-colors",
+    "flex h-11 compact:h-8 items-center gap-3 compact:gap-2.5 rounded-md px-3 text-label-m transition-colors",
     active ? "bg-indigo-500 text-white" : "text-ink-200",
     href && !active && "hover:bg-ink-800 hover:text-paper-50",
     !href && "cursor-default text-ink-500",

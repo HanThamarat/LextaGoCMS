@@ -111,50 +111,50 @@
 @utility text-h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 2.25rem;
+  font-size: var(--fs-h3, 1.75rem);
+  line-height: var(--lh-h3, 2.25rem);
   letter-spacing: -0.036em;
 }
 @utility text-h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
+  font-size: var(--fs-h4, 1.25rem);
+  line-height: var(--lh-h4, 1.75rem);
   letter-spacing: -0.025em;
 }
 @utility text-body-l {
   font-family: var(--font-sans);
-  font-size: 1.25rem;
-  line-height: 2rem;
+  font-size: var(--fs-body-l, 1.25rem);
+  line-height: var(--lh-body-l, 2rem);
   letter-spacing: -0.01em;
 }
 @utility text-body-m {
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.625rem;
+  font-size: var(--fs-body-m, 1rem);
+  line-height: var(--lh-body-m, 1.625rem);
 }
 @utility text-body-s {
   font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+  font-size: var(--fs-body-s, 0.875rem);
+  line-height: var(--lh-body-s, 1.375rem);
 }
 @utility text-label-m {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.9375rem;
-  line-height: 1.25rem;
+  font-size: var(--fs-label-m, 0.9375rem);
+  line-height: var(--lh-label-m, 1.25rem);
 }
 @utility text-label-s {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.8125rem;
-  line-height: 1.125rem;
+  font-size: var(--fs-label-s, 0.8125rem);
+  line-height: var(--lh-label-s, 1.125rem);
 }
 @utility text-mono-tag {
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--fs-mono-tag, 0.75rem);
+  line-height: var(--lh-mono-tag, 1rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -163,6 +163,21 @@
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.02em;
+}
+
+/* ── Compact density ──────────────────────────────────────────────────────
+   The Project workspace renders <DensityMarker/>; while it is on the page the whole app (incl. portalled menus,
+   dialogs, date picker) shrinks: ~12px body text and tighter controls. Use `compact:` on sizes that should follow. */
+@custom-variant compact (html:has([data-density-marker="compact"]) &);
+html:has([data-density-marker="compact"]) {
+  --fs-body-l: 0.875rem;  --lh-body-l: 1.375rem;
+  --fs-body-m: 0.75rem;   --lh-body-m: 1.25rem;
+  --fs-body-s: 0.6875rem; --lh-body-s: 1rem;
+  --fs-label-m: 0.75rem;  --lh-label-m: 1rem;
+  --fs-label-s: 0.6875rem; --lh-label-s: 0.875rem;
+  --fs-mono-tag: 0.625rem; --lh-mono-tag: 0.875rem;
+  --fs-h3: 1.25rem;       --lh-h3: 1.75rem;
+  --fs-h4: 0.9375rem;     --lh-h4: 1.375rem;
 }
 
 /* Pin scroll sequences only where the pinned frame fits the screen. */

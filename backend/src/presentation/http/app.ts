@@ -13,6 +13,7 @@ import { leadRoutes } from "./routes/leadRoutes";
 import { teamRoutes } from "./routes/teamRoutes";
 import { clientRoutes } from "./routes/clientRoutes";
 import { postRoutes } from "./routes/postRoutes";
+import { workRoutes } from "./routes/workRoutes";
 import { projectRoutes } from "./routes/projectRoutes";
 
 export function createApp(container: Container) {
@@ -38,6 +39,7 @@ export function createApp(container: Container) {
   app.use("/api/projects", projectRoutes(container.controllers.project));
   app.use("/api/posts", postRoutes(container.controllers.post));
   app.use("/api/clients", clientRoutes(container.controllers.client));
+  app.use("/api/work", workRoutes(container.controllers.work));
   app.use("/api/team", teamRoutes(container.controllers.team));
   app.use("/api/dashboard", dashboardRoutes(container.controllers.dashboard));
   // public — uploaded images (covers are shown on the site); random names, no listing

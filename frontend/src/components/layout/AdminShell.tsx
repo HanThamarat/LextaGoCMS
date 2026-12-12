@@ -35,12 +35,12 @@ export function AdminShell({
   }, [open]);
 
   return (
-    <div className="min-h-dvh bg-ink-950 lg:pl-[260px]">
+    <div className="min-h-dvh bg-ink-950 lg:pl-[260px] compact:lg:pl-[224px]">
       <AdminSidebar
         locale={locale}
         t={t}
         roles={roles}
-        className="fixed inset-y-0 left-0 z-30 hidden w-[260px] border-r border-ink-700 lg:flex"
+        className="fixed inset-y-0 left-0 z-30 hidden w-[260px] compact:w-[224px] border-r border-ink-700 lg:flex"
       />
 
       {/* Mobile bar */}

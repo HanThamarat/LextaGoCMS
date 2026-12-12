@@ -45,7 +45,7 @@ export function KanbanColumn({
       onDragLeave={onDragLeave}
       onDrop={onDrop}
       className={cn(
-        "flex min-w-0 flex-col gap-4 self-start rounded-xl border bg-ink-900/40 p-3.5 transition-colors",
+        "flex min-w-0 flex-col gap-4 compact:gap-3 self-start rounded-xl border bg-ink-900/40 p-3.5 compact:p-2.5 transition-colors",
         highlighted ? "border-lime-400/60" : "border-ink-700",
       )}
     >
@@ -56,7 +56,7 @@ export function KanbanColumn({
           {count}
         </span>
       </header>
-      <div className="flex min-h-12 flex-col gap-3">
+      <div className="flex min-h-12 flex-col gap-3 compact:gap-2">
         {count === 0 && !highlighted ? (
           <p className="rounded-lg border border-dashed border-ink-700 px-4 py-5 text-center text-body-s text-ink-500">{emptyLabel}</p>
         ) : null}

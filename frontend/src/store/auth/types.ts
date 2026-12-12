@@ -4,6 +4,7 @@ export type UserRole = "owner" | "admin" | "editor" | "viewer";
 export type Area =
   | "dashboard"
   | "leads"
+  | "work"
   | "fastworkOrders"
   | "projects"
   | "services"
