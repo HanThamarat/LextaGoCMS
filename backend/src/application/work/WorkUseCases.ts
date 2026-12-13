@@ -8,6 +8,7 @@ import {
   type WorkTask,
 } from "../../domain/work/Work";
 import type { WorkRepository } from "../../domain/work/WorkRepository";
+import type { Notifier } from "../notification/Notifier";
 import { newProjectDefaults, parseProjectFields, parseTaskFields } from "./workInput";
 
 const projectNotFound = () => new NotFoundError("Project not found.", "work_project_not_found");
@@ -103,10 +104,26 @@ export class ListWorkTasks {
   }
 }
 
+/** Emails the task's assignee (fire-and-forget; looks up who/what but never fails the request). */
+async function notifyAssignee(work: WorkRepository, users: UserRepository, notifier: Notifier, task: WorkTask, actorId: string | null) {
+  if (!task.assigneeId) return;
+  try {
+    const [assignee, project, actor] = await Promise.all([
+      users.findById(task.assigneeId),
+      work.findProject(task.projectId),
+      actorId ? users.findById(actorId) : null,
+    ]);
+    if (assignee && project) notifier.taskAssigned(task, project, assignee, actor);
+  } catch (error) {
+    console.error("[mail] task assigned lookup failed:", error instanceof Error ? error.message : error);
+  }
+}
+
 export class CreateWorkTask {
   constructor(
     private readonly work: WorkRepository,
     private readonly users: UserRepository,
+    private readonly notifier: Notifier,
   ) {}
   async execute(projectId: string, input: Record<string, unknown>, userId: string | null): Promise<WorkTask> {
     const f = parseTaskFields(input, false);
@@ -114,6 +131,7 @@ export class CreateWorkTask {
     await assertPerson(this.users, f.assigneeId);
     const task = await this.work.createTask(projectId, { ...f, title: f.title!, status: input.status as never }, userId);
     if (!task) throw projectNotFound();
+    await notifyAssignee(this.work, this.users, this.notifier, task, userId);
     return task;
   }
 }
@@ -122,8 +140,9 @@ export class UpdateWorkTask {
   constructor(
     private readonly work: WorkRepository,
     private readonly users: UserRepository,
+    private readonly notifier: Notifier,
   ) {}
-  async execute(id: string, input: Record<string, unknown>): Promise<WorkTask> {
+  async execute(id: string, input: Record<string, unknown>, actorId: string | null = null): Promise<WorkTask> {
     const patch = parseTaskFields(input, true);
     const current = await this.work.findTask(id);
     if (!current) throw taskNotFound();
@@ -133,6 +152,10 @@ export class UpdateWorkTask {
     await assertPerson(this.users, patch.assigneeId);
     const updated = await this.work.updateTask(id, patch);
     if (!updated) throw taskNotFound();
+    // Only a real hand-over mails anyone — date/title edits and calendar drags leave the assignee as is.
+    if ("assigneeId" in patch && updated.assigneeId && updated.assigneeId !== current.assigneeId) {
+      await notifyAssignee(this.work, this.users, this.notifier, updated, actorId);
+    }
     return updated;
   }
 }

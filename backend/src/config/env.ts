@@ -39,6 +39,19 @@ const initialUser =
       }
     : null;
 
+/** Outgoing mail. No SMTP_HOST → emails are only printed to the console (dev). */
+const smtp = process.env.SMTP_HOST
+  ? {
+      host: process.env.SMTP_HOST,
+      port: Number(process.env.SMTP_PORT ?? 587),
+      /** true = implicit TLS (port 465); false = STARTTLS upgrade (587). */
+      secure: process.env.SMTP_SECURE === "true",
+      user: process.env.SMTP_USER || null,
+      pass: process.env.SMTP_PASS || null,
+      from: required("MAIL_FROM"),
+    }
+  : null;
+
 export const env = {
   nodeEnv,
   isProduction: nodeEnv === "production",
@@ -52,6 +65,7 @@ export const env = {
   storageDriver,
   r2,
   initialUser,
+  smtp,
   /** Where uploaded files (project covers…) are written. Docker: the `uploads` volume. */
   uploadDir: process.env.UPLOAD_DIR ?? path.resolve(process.cwd(), "uploads"),
   appUrl: (process.env.APP_URL ?? "http://localhost:4001").replace(/\/$/, ""),

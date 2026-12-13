@@ -27,6 +27,12 @@ import { ListProjects } from "./application/project/ListProjects";
 import { ReorderProjects } from "./application/project/ReorderProjects";
 import { UpdateProject } from "./application/project/UpdateProject";
 import { RemoveProjectCover, UploadProjectCover } from "./application/project/UploadProjectCover";
+import { Notifier } from "./application/notification/Notifier";
+import { GetNotificationSettings, UpdateNotificationSettings } from "./application/notification/NotificationSettingsUseCases";
+import { ConsoleMailer } from "./infrastructure/mail/ConsoleMailer";
+import { NodemailerMailer } from "./infrastructure/mail/NodemailerMailer";
+import { TypeOrmNotificationSettingsRepository } from "./infrastructure/repositories/TypeOrmNotificationSettingsRepository";
+import { SettingsController } from "./presentation/http/controllers/SettingsController";
 import { AddLead } from "./application/lead/AddLead";
 import { CreateLead } from "./application/lead/CreateLead";
 import { DeleteLead } from "./application/lead/DeleteLead";
@@ -97,6 +103,9 @@ export function buildContainer(dataSource: DataSource) {
   const inviteRepository = new TypeOrmInviteRepository(dataSource);
   const activityRepository = new TypeOrmTeamActivityRepository(dataSource);
   const workRepository = new TypeOrmWorkRepository(dataSource);
+  const notificationSettings = new TypeOrmNotificationSettingsRepository(dataSource);
+  const mailer = env.smtp ? new NodemailerMailer(env.smtp) : new ConsoleMailer();
+  const notifier = new Notifier(mailer, notificationSettings, env.appUrl);
   const hasher = new ScryptPasswordHasher();
   const tokens = new CryptoTokenService();
   const sessions = new PgSessionRevoker(dataSource);
@@ -130,7 +139,7 @@ export function buildContainer(dataSource: DataSource) {
     passport: createPassport(useCases.authenticateUser, useCases.getCurrentUser),
     controllers: {
       lead: new LeadController(
-        new CreateLead(leadRepository),
+        new CreateLead(leadRepository, notifier),
         new ListLeads(leadRepository),
         new MoveLeadStage(leadRepository),
         new AddLead(leadRepository),
@@ -174,10 +183,14 @@ export function buildContainer(dataSource: DataSource) {
         deleteProject: new DeleteWorkProject(workRepository),
         assignees: new ListAssignees(userRepository),
         listTasks: new ListWorkTasks(workRepository),
-        createTask: new CreateWorkTask(workRepository, userRepository),
-        updateTask: new UpdateWorkTask(workRepository, userRepository),
+        createTask: new CreateWorkTask(workRepository, userRepository, notifier),
+        updateTask: new UpdateWorkTask(workRepository, userRepository, notifier),
         moveTask: new MoveWorkTask(workRepository),
         deleteTask: new DeleteWorkTask(workRepository),
+      }),
+      settings: new SettingsController({
+        getNotifications: new GetNotificationSettings(notificationSettings),
+        updateNotifications: new UpdateNotificationSettings(notificationSettings),
       }),
       dashboard: new DashboardController(new GetDashboard(leadRepository)),
       auth: new AuthController(
