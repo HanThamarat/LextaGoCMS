@@ -17,7 +17,11 @@ const order = (v: V) => ({
   message: { error: v.datesOrder, path: ["dueDate"] },
 });
 
-const workColorField = z.union([z.enum(WORK_COLORS), z.string().regex(WORK_CUSTOM_COLOR)]);
+/** A preset name or a custom `#rrggbb` — typed as `WorkColor` so form values can go straight to the API. */
+const workColorField = z.union([
+  z.enum(WORK_COLORS),
+  z.custom<`#${string}`>((c) => typeof c === "string" && WORK_CUSTOM_COLOR.test(c)),
+]);
 
 /** Create / edit project. Mirrors backend workInput.ts → parseProjectFields. */
 export const workProjectSchema = (v: V) => {
