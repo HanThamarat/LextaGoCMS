@@ -9,6 +9,7 @@ import {
   isWorkProjectStatus,
   type NewWorkProject,
   type TaskDoc,
+  type WorkColor,
   type WorkProjectPatch,
   type WorkTaskPatch,
 } from "../../domain/work/Work";
