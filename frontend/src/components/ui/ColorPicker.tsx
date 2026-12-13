@@ -96,13 +96,15 @@ export function ColorPicker({
   const [hexText, setHexText] = useState(isCustom ? value : "#5b4bff");
 
   // Follow outside changes (form reset, picking a preset) without fighting the user's own drag.
-  useEffect(() => {
+  // Adjusting state during render (not in an effect) — see react.dev "storing information from previous renders".
+  const [prevValue, setPrevValue] = useState(value);
+  if (value !== prevValue) {
+    setPrevValue(value);
     if (HEX.test(value) && value.toLowerCase() !== hsvToHex(hsv)) {
       setHsv(hexToHsv(value));
       setHexText(value.toLowerCase());
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+  }
 
   const commit = (next: Hsv) => {
     const hex = hsvToHex(next);
