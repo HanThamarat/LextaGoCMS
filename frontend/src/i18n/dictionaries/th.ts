@@ -397,6 +397,7 @@ export const th: Dictionary = {
       title: "การตั้งค่า",
       subtitle: "การตั้งค่าส่วนตัวสำหรับแผงผู้ดูแลนี้",
       language: { title: "ภาษา", body: "เลือกภาษาของแผงผู้ดูแล มีผลกับเบราว์เซอร์นี้" },
+      appearance: { title: "การแสดงผล", body: "เลือกธีมของแผงผู้ดูแล “ตามระบบ” จะเปลี่ยนตามอุปกรณ์ของคุณโดยอัตโนมัติ", aria: "ธีม", system: "ตามระบบ", light: "สว่าง", dark: "มืด" },
     },
     work: {
       projects: {
@@ -435,6 +436,7 @@ export const th: Dictionary = {
         start: "วันเริ่ม",
         due: "กำหนดส่ง",
         color: "สี",
+        colorPicker: { custom: "สีกำหนดเอง", hex: "Hex", hue: "เฉดสี", area: "ความอิ่มตัวและความสว่าง" },
         status: "สถานะ",
         create: "สร้างโปรเจกต์",
         save: "บันทึกการเปลี่ยนแปลง",
@@ -498,6 +500,7 @@ export const th: Dictionary = {
         assignee: "ผู้รับผิดชอบ",
         unassigned: "ยังไม่มอบหมาย",
         color: "สี",
+        colorPicker: { custom: "สีกำหนดเอง", hex: "Hex", hue: "เฉดสี", area: "ความอิ่มตัวและความสว่าง" },
         colorDefault: "สีของโปรเจกต์",
         labels: "ป้ายกำกับ",
         labelsPlaceholder: "พิมพ์ป้ายกำกับแล้วกด Enter",

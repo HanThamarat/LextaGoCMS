@@ -31,7 +31,7 @@ export function CodeBlockNodeView({ node, updateAttributes, editor, extension }:
   };
 
   return (
-    <NodeViewWrapper className="code-card my-6 overflow-hidden rounded-md border border-ink-700 bg-ink-950">
+    <NodeViewWrapper className="code-card theme-dark my-6 overflow-hidden rounded-md border border-ink-700 bg-ink-950">
       <div contentEditable={false} className="flex items-center justify-between gap-3 border-b border-ink-700 px-3 py-1.5 text-label-s text-ink-300">
         <span className="inline-flex items-center gap-2">
           <CodeIcon size={14} />

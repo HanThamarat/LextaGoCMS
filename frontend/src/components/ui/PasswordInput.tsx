@@ -20,7 +20,7 @@ export function PasswordInput({ showLabel, hideLabel, ...props }: PasswordInputP
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-pressed={visible}
-          className="rounded-sm px-3 py-2 text-label-s text-indigo-400 transition-colors hover:text-indigo-300 focus-visible:outline-2 focus-visible:outline-indigo-500"
+          className="rounded-sm px-3 py-2 text-label-s text-indigo-ink transition-colors hover:text-indigo-ink focus-visible:outline-2 focus-visible:outline-indigo-500"
         >
           {visible ? hideLabel : showLabel}
         </button>

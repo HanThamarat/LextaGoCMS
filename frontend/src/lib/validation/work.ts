@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { interpolate } from "@/lib/format";
-import { TASK_PRIORITIES, TASK_STATUSES, WORK_COLORS, WORK_LIMITS as L, WORK_PROJECT_STATUSES } from "@/store/work/types";
+import { TASK_PRIORITIES, TASK_STATUSES, WORK_COLORS, WORK_CUSTOM_COLOR, WORK_LIMITS as L, WORK_PROJECT_STATUSES } from "@/store/work/types";
 
 type V = Dictionary["admin"]["work"]["validation"];
 
@@ -17,6 +17,8 @@ const order = (v: V) => ({
   message: { error: v.datesOrder, path: ["dueDate"] },
 });
 
+const workColorField = z.union([z.enum(WORK_COLORS), z.string().regex(WORK_CUSTOM_COLOR)]);
+
 /** Create / edit project. Mirrors backend workInput.ts → parseProjectFields. */
 export const workProjectSchema = (v: V) => {
   const max = (n: number) => z.string().trim().max(n, { error: interpolate(v.tooLong, { max: n }) });
@@ -26,7 +28,7 @@ export const workProjectSchema = (v: V) => {
       name: max(L.name).min(1, { error: v.nameRequired }),
       key: z.string().trim().toUpperCase().refine((s) => s === "" || /^[A-Z][A-Z0-9]{1,5}$/.test(s), { error: v.keyInvalid }),
       description: max(L.description),
-      color: z.enum(WORK_COLORS),
+      color: workColorField,
       status: z.enum(WORK_PROJECT_STATUSES),
       leadId: z.string(),
       startDate: optionalDay(v),
@@ -48,7 +50,7 @@ export const workTaskSchema = (v: V) => {
       priority: z.enum(TASK_PRIORITIES),
       assigneeId: z.string(),
       /** "" = the project's colour. */
-      color: z.union([z.literal(""), z.enum(WORK_COLORS)]),
+      color: z.union([z.literal(""), workColorField]),
       labels: z.array(z.string()).max(L.labels),
       startDate: optionalDay(v),
       dueDate: optionalDay(v),

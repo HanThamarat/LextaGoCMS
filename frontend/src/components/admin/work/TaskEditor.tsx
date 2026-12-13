@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/Input";
 import { Notice } from "@/components/ui/Notice";
 import { Select } from "@/components/ui/Select";
 import { Spinner } from "@/components/ui/Spinner";
+import { ColorPicker } from "@/components/ui/ColorPicker";
 import { TagInput } from "@/components/ui/TagInput";
 import { useToast } from "@/components/ui/ToastProvider";
 import type { Locale } from "@/i18n/config";
@@ -25,6 +26,7 @@ import {
   WORK_COLORS,
   WORK_COLOR_CLASSES,
   WORK_LIMITS,
+  workColor,
   type TaskStatus,
   type WorkPerson,
   type WorkProjectSummary,
@@ -310,32 +312,17 @@ function TaskForm({
             control={control}
             name="color"
             render={({ field }) => (
-              <div role="group" aria-label={d.color} className="flex flex-col gap-2">
-                <span className="text-label-s text-ink-300">{d.color}</span>
-                <div className="flex flex-wrap gap-2">
-                  {(["", ...WORK_COLORS] as const).map((c) => {
-                    const selected = field.value === c;
-                    const label = c === "" ? d.colorDefault : t.colors[c];
-                    return (
-                      <button
-                        key={c || "default"}
-                        type="button"
-                        title={label}
-                        aria-label={label}
-                        aria-pressed={selected}
-                        onClick={() => field.onChange(c)}
-                        className={cn(
-                          "grid size-8 place-items-center rounded-md border transition-colors compact:size-7",
-                          c === "" && "border-dashed",
-                          selected ? "border-paper-50" : "border-ink-600 hover:border-ink-400",
-                        )}
-                      >
-                        <span className={cn("size-4 rounded-sm compact:size-3.5", WORK_COLOR_CLASSES[c === "" ? projectColor : c].dot)} />
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <ColorPicker
+                size="sm"
+                label={d.color}
+                value={field.value}
+                onChange={field.onChange}
+                presets={[
+                  { value: "", label: d.colorDefault, dot: workColor(projectColor).dot, style: workColor(projectColor).style },
+                  ...WORK_COLORS.map((c) => ({ value: c, label: t.colors[c], dot: WORK_COLOR_CLASSES[c].dot })),
+                ]}
+                labels={d.colorPicker}
+              />
             )}
           />
           <Controller

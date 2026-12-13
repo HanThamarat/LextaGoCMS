@@ -16,7 +16,7 @@ import { interpolate } from "@/lib/format";
 import { addDays, addMonths, diffDays, isOverdue, monthGrid, taskSpan, today, weekDays } from "@/lib/workDates";
 import { selectCan } from "@/store/auth/authSlice";
 import { useAppSelector } from "@/store/hooks";
-import { WORK_COLOR_CLASSES, type WorkProjectSummary, type WorkTask } from "@/store/work/types";
+import { workColor, type WorkProjectSummary, type WorkTask } from "@/store/work/types";
 import {
   useListWorkPeopleQuery,
   useListWorkProjectsQuery,
@@ -188,7 +188,7 @@ export function WorkCalendar({
         <Notice tone="error" title={c.loadError}>
           <span className="flex flex-wrap items-center gap-3">
             {errorMessage(errors, toApiError(error).code)}
-            <button type="button" onClick={refetch} className="text-label-s text-indigo-300 underline underline-offset-4">
+            <button type="button" onClick={refetch} className="text-label-s text-indigo-ink underline underline-offset-4">
               {retry}
             </button>
           </span>
@@ -207,7 +207,7 @@ export function WorkCalendar({
           </div>
           {isLoading || !ready ? (
             <div className="grid place-items-center py-24">
-              <Spinner className="size-6 text-indigo-400" />
+              <Spinner className="size-6 text-indigo-ink" />
             </div>
           ) : (
             layouts.map(({ week, bars, lanes }) => (
@@ -246,7 +246,7 @@ export function WorkCalendar({
                         <span
                           className={cn(
                             "grid size-6 place-items-center rounded-full text-label-s tabular-nums",
-                            day === current ? "bg-lime-400 text-ink-950" : outside ? "text-ink-500" : "text-ink-200",
+                            day === current ? "bg-lime-400 text-on-lime" : outside ? "text-ink-500" : "text-ink-200",
                           )}
                         >
                           {Number(day.slice(8))}
@@ -274,7 +274,7 @@ export function WorkCalendar({
                 >
                   {bars.map(({ task, startCol, endCol, openLeft, openRight, lane }) => {
                     const project = projectById.get(task.projectId);
-                    const colors = WORK_COLOR_CLASSES[task.color ?? project?.color ?? "indigo"];
+                    const colors = workColor(task.color ?? project?.color ?? "indigo");
                     const key = project ? `${project.key}-${task.number}` : `#${task.number}`;
                     return (
                       <button
@@ -289,7 +289,7 @@ export function WorkCalendar({
                         }}
                         onDragEnd={() => (setDrag(null), setOverDay(null))}
                         title={`${key} · ${task.title}`}
-                        style={{ gridColumn: `${startCol + 1} / ${endCol + 2}`, gridRow: lane + 1 }}
+                        style={{ ...colors.style, gridColumn: `${startCol + 1} / ${endCol + 2}`, gridRow: lane + 1 }}
                         className={cn(
                           "flex min-w-0 items-center gap-1.5 px-2 text-left text-body-s font-medium",
                           "pointer-events-auto",

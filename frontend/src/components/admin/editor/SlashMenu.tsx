@@ -70,7 +70,7 @@ function SlashList({ state, labels, registerKeys }: { state: SlashState; labels:
                   aria-hidden
                   className={cn(
                     "grid size-9 shrink-0 place-items-center rounded-sm border text-label-s",
-                    i === index ? "border-white/20 bg-lime-400 text-ink-950" : "border-ink-700 bg-ink-950 text-ink-200",
+                    i === index ? "border-white/20 bg-lime-400 text-on-lime" : "border-ink-700 bg-ink-950 text-ink-200",
                   )}
                 >
                   {item.Icon ? <item.Icon size={16} /> : item.glyph}

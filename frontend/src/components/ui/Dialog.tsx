@@ -55,7 +55,7 @@ export function Dialog({
         <div className="fixed inset-0 z-50 grid place-items-center p-4">
           <motion.div
             aria-hidden
-            className="absolute inset-0 bg-ink-950/70 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -75,7 +75,7 @@ export function Dialog({
           >
             <header className="flex items-start gap-4 px-7 pt-7 pb-5 compact:gap-3 compact:px-5 compact:pt-4 compact:pb-3">
               {icon && (
-                <span aria-hidden className="grid size-11 compact:size-8 shrink-0 place-items-center rounded-md bg-indigo-500/16 text-indigo-300">
+                <span aria-hidden className="grid size-11 compact:size-8 shrink-0 place-items-center rounded-md bg-indigo-500/16 text-indigo-ink">
                   {icon}
                 </span>
               )}

@@ -32,7 +32,7 @@ export function ToolbarButton({
         "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-indigo-400",
         tone === "dark"
           ? pressed
-            ? "bg-indigo-500/25 text-indigo-300"
+            ? "bg-indigo-500/25 text-indigo-ink"
             : "text-ink-300 hover:bg-ink-700 hover:text-paper-50"
           : pressed
             ? "bg-ink-200 text-ink-950"

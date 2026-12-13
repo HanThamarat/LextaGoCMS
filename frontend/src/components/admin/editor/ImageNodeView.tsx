@@ -145,7 +145,7 @@ function ToolButton({ pressed, className, ...props }: React.ComponentProps<"butt
       aria-pressed={pressed}
       className={cn(
         "inline-flex h-8 items-center gap-1.5 rounded-sm px-2.5 transition-colors hover:bg-ink-700",
-        pressed && "bg-indigo-500/25 text-indigo-300",
+        pressed && "bg-indigo-500/25 text-indigo-ink",
         className,
       )}
       {...props}

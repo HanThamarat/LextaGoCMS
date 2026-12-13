@@ -11,7 +11,10 @@ export const WORK_PROJECT_STATUSES = ["active", "on_hold", "completed", "archive
 export type WorkProjectStatus = (typeof WORK_PROJECT_STATUSES)[number];
 
 export const WORK_COLORS = ["indigo", "lime", "mint", "amber", "coral"] as const;
-export type WorkColor = (typeof WORK_COLORS)[number];
+export type WorkColorPreset = (typeof WORK_COLORS)[number];
+/** A preset name, or a custom colour as `#rrggbb` (lowercase). */
+export type WorkColor = WorkColorPreset | `#${string}`;
+export const WORK_CUSTOM_COLOR = /^#[0-9a-f]{6}$/;
 
 export const WORK_LIMITS = {
   name: 80,
@@ -84,7 +87,10 @@ export const isTaskStatus = (v: unknown): v is TaskStatus => typeof v === "strin
 export const isTaskPriority = (v: unknown): v is TaskPriority => typeof v === "string" && (TASK_PRIORITIES as readonly string[]).includes(v);
 export const isWorkProjectStatus = (v: unknown): v is WorkProjectStatus =>
   typeof v === "string" && (WORK_PROJECT_STATUSES as readonly string[]).includes(v);
-export const isWorkColor = (v: unknown): v is WorkColor => typeof v === "string" && (WORK_COLORS as readonly string[]).includes(v);
+export const isWorkColor = (v: unknown): v is WorkColor =>
+  typeof v === "string" && ((WORK_COLORS as readonly string[]).includes(v) || WORK_CUSTOM_COLOR.test(v));
+/** Lowercases a `#RRGGBB` input so it matches the stored form; presets pass through. */
+export const normalizeWorkColor = (v: unknown): unknown => (typeof v === "string" ? v.trim().toLowerCase() : v);
 
 /** True for a real calendar day (rejects "2026-02-31"). */
 export function isDay(v: unknown): v is string {

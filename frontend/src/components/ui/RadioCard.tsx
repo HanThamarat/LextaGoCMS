@@ -27,7 +27,7 @@ export function RadioCard({
       )}
     >
       <input id={inputId} type="radio" className="peer sr-only" {...props} />
-      <span aria-hidden className="shrink-0 text-indigo-300">
+      <span aria-hidden className="shrink-0 text-indigo-ink">
         {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">

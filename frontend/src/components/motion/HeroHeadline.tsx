@@ -55,7 +55,7 @@ export function HeroHeadline({
           <svg
             viewBox="0 0 300 12"
             preserveAspectRatio="none"
-            className="absolute -bottom-1 left-0 h-3 w-full text-lime-400"
+            className="absolute -bottom-1 left-0 h-3 w-full text-lime-ink"
             fill="none"
           >
             <motion.path

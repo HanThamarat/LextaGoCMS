@@ -66,7 +66,7 @@ export async function Hero() {
           />
         </svg>
       </FloatCard>
-      <FloatCard className="top-[470px] right-[3%] w-[220px] -rotate-8 border-lime-400 bg-lime-400 text-ink-950">
+      <FloatCard className="top-[470px] right-[3%] w-[220px] -rotate-8 border-lime-400 bg-lime-400 text-on-lime">
         <p className="font-mono text-xs tracking-[0.06em]">STATUS</p>
         <p className="mt-3 font-display text-[28px] leading-9 tracking-[-0.04em]">Shipped ✓</p>
       </FloatCard>

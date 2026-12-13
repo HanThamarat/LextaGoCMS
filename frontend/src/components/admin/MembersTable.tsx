@@ -144,7 +144,7 @@ export function MembersTable({
         if (row.kind === "invite") {
           return (
             <span className="inline-flex items-center gap-4 text-label-s">
-              <button type="button" onClick={() => onResend(row.invite)} className="text-indigo-300 transition-colors hover:text-indigo-400">
+              <button type="button" onClick={() => onResend(row.invite)} className="text-indigo-ink transition-colors hover:text-indigo-ink">
                 {t.invites.resend}
               </button>
               <button type="button" onClick={() => onRevoke(row.invite)} className="text-coral-500 transition-colors hover:text-coral-500/80">

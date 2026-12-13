@@ -83,13 +83,13 @@ export function FastworkPopup({ t, theme = "light" }: { t: Dictionary["popup"]; 
               <p
                 className={cn(
                   "font-display text-base font-semibold sm:text-[22px] sm:leading-7",
-                  dark ? "text-paper-50" : "text-ink-950",
+                  dark ? "text-paper-50" : "text-on-lime",
                 )}
               >
-                {t.available} <span className={dark ? "text-lime-400" : "text-indigo-600"}>Fastwork</span>
+                {t.available} <span className={dark ? "text-lime-ink" : "text-indigo-600"}>Fastwork</span>
                 <span aria-hidden className="ml-1.5 inline-block size-2 -translate-y-0.5 rounded-full bg-mint-500" />
               </p>
-              <p className={cn("hidden text-body-m sm:block", dark ? "text-ink-300" : "text-ink-500")}>{t.subtitle}</p>
+              <p className={cn("hidden text-body-m sm:block", dark ? "text-ink-300" : "text-[#454b5e]")}>{t.subtitle}</p>
             </div>
 
             <a
@@ -98,7 +98,7 @@ export function FastworkPopup({ t, theme = "light" }: { t: Dictionary["popup"]; 
               rel="noopener noreferrer"
               className={cn(
                 "inline-flex h-12 shrink-0 items-center gap-2 rounded-full px-4 text-label-m transition-colors sm:h-14 sm:px-6",
-                dark ? "bg-lime-400 text-ink-950 hover:bg-lime-300" : "bg-ink-950 text-white hover:bg-ink-800",
+                dark ? "bg-lime-400 text-on-lime hover:bg-lime-300" : "bg-on-lime text-white hover:bg-[#12151f]",
               )}
             >
               <ChatIcon size={18} />
@@ -109,7 +109,7 @@ export function FastworkPopup({ t, theme = "light" }: { t: Dictionary["popup"]; 
               type="button"
               onClick={dismiss}
               aria-label={t.close}
-              className="absolute -top-3 -right-1 grid size-9 place-items-center rounded-full border border-ink-100 bg-white text-ink-950 shadow-md transition-transform hover:scale-110 sm:-top-4 sm:-right-3"
+              className="absolute -top-3 -right-1 grid size-9 place-items-center rounded-full border border-[#e7e8ee] bg-white text-on-lime shadow-md transition-transform hover:scale-110 sm:-top-4 sm:-right-3"
             >
               <CloseIcon size={16} />
             </button>

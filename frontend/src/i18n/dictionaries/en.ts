@@ -404,6 +404,7 @@ export const en = {
       title: "Settings",
       subtitle: "Your preferences for this admin panel.",
       language: { title: "Language", body: "Choose the language of the admin panel. It applies to this browser." },
+      appearance: { title: "Appearance", body: "Choose how the admin panel looks. “System” follows your device and switches automatically.", aria: "Theme", system: "System", light: "Light", dark: "Dark" },
     },
     work: {
       projects: {
@@ -442,6 +443,7 @@ export const en = {
         start: "Start date",
         due: "Due date",
         color: "Colour",
+        colorPicker: { custom: "Custom colour", hex: "Hex", hue: "Hue", area: "Saturation and brightness" },
         status: "Status",
         create: "Create project",
         save: "Save changes",
@@ -505,6 +507,7 @@ export const en = {
         assignee: "Assignee",
         unassigned: "Unassigned",
         color: "Colour",
+        colorPicker: { custom: "Custom colour", hex: "Hex", hue: "Hue", area: "Saturation and brightness" },
         colorDefault: "Project colour",
         labels: "Labels",
         labelsPlaceholder: "Type a label, press Enter",

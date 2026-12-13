@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 export type BadgeStatus = "new" | "progress" | "shipped" | "blocked";
 
 const styles: Record<BadgeStatus, string> = {
-  new: "bg-indigo-500/16 text-indigo-400",
+  new: "bg-indigo-500/16 text-indigo-ink",
   progress: "bg-amber-500/16 text-amber-500",
   shipped: "bg-mint-500/16 text-mint-500",
   blocked: "bg-coral-500/16 text-coral-500",

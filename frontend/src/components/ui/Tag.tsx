@@ -15,7 +15,7 @@ export function Tag({
     <span
       className={cn(
         "inline-flex items-center gap-2 rounded-full border px-[18px] py-2.5 text-mono-tag",
-        active ? "border-lime-400 bg-lime-400 text-ink-950" : "border-ink-600 text-paper-50",
+        active ? "border-lime-400 bg-lime-400 text-on-lime" : "border-ink-600 text-paper-50",
         className,
       )}
     >

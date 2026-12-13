@@ -133,7 +133,7 @@ export function TeamView({
           <ActivityLog locale={locale} t={t} roles={roles} errors={admin.errors} />
         ) : loading ? (
           <div className="grid place-items-center py-20">
-            <Spinner className="size-6 text-indigo-400" />
+            <Spinner className="size-6 text-indigo-ink" />
           </div>
         ) : loadError ? (
           <Notice tone="error" title={t.loadError}>
@@ -145,7 +145,7 @@ export function TeamView({
                   void members.refetch();
                   void invites.refetch();
                 }}
-                className="text-label-s text-indigo-300 underline underline-offset-4"
+                className="text-label-s text-indigo-ink underline underline-offset-4"
               >
                 {admin.retry}
               </button>

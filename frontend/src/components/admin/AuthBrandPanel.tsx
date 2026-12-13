@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
  */
 export function AuthBrandPanel({ t, className }: { t: Dictionary["auth"]["brand"]; className?: string }) {
   return (
-    <aside className={cn("relative isolate flex-col overflow-hidden bg-indigo-500 px-16 pt-14 pb-12", className)}>
+    <aside className={cn("theme-dark relative isolate flex-col overflow-hidden bg-indigo-500 px-16 pt-14 pb-12", className)}>
       {/* lime glow + vertical guide lines */}
       <div
         aria-hidden
@@ -48,13 +48,13 @@ export function AuthBrandPanel({ t, className }: { t: Dictionary["auth"]["brand"
         </div>
         <div className="absolute top-[140px] left-[256px] w-[260px] rotate-4 animate-bob rounded-lg border border-ink-600 bg-ink-900 p-4 shadow-[0_24px_48px_rgb(0_0_0/0.4)] [animation-delay:-3s]">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-[10px] bg-indigo-500/25 text-mono-tag text-indigo-400">FW</span>
+            <span className="grid size-9 place-items-center rounded-[10px] bg-indigo-500/25 text-mono-tag text-indigo-ink">FW</span>
             <span className="flex flex-col gap-0.5">
               <span className="text-label-s text-paper-50">{t.fastworkOrder}</span>
               <span className="text-body-s text-ink-400">{t.fastworkService} · ฿4,500</span>
             </span>
           </div>
-          <span className="mt-4 inline-flex rounded-full bg-lime-400 px-3 py-1.5 text-label-s text-ink-950">
+          <span className="mt-4 inline-flex rounded-full bg-lime-400 px-3 py-1.5 text-label-s text-on-lime">
             {t.acceptBrief}
           </span>
         </div>

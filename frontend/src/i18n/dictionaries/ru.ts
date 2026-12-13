@@ -399,6 +399,7 @@ export const ru: Dictionary = {
       title: "Настройки",
       subtitle: "Ваши предпочтения для этой админ-панели.",
       language: { title: "Язык", body: "Выберите язык админ-панели. Применяется в этом браузере." },
+      appearance: { title: "Оформление", body: "Выберите тему админ-панели. «Системная» следует настройкам устройства и переключается автоматически.", aria: "Тема", system: "Системная", light: "Светлая", dark: "Тёмная" },
     },
     work: {
       projects: {
@@ -437,6 +438,7 @@ export const ru: Dictionary = {
         start: "Дата начала",
         due: "Срок",
         color: "Цвет",
+        colorPicker: { custom: "Свой цвет", hex: "Hex", hue: "Оттенок", area: "Насыщенность и яркость" },
         status: "Статус",
         create: "Создать проект",
         save: "Сохранить",
@@ -500,6 +502,7 @@ export const ru: Dictionary = {
         assignee: "Исполнитель",
         unassigned: "Не назначен",
         color: "Цвет",
+        colorPicker: { custom: "Свой цвет", hex: "Hex", hue: "Оттенок", area: "Насыщенность и яркость" },
         colorDefault: "Цвет проекта",
         labels: "Метки",
         labelsPlaceholder: "Введите метку и нажмите Enter",

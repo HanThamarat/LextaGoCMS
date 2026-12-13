@@ -72,7 +72,7 @@ function WebApp() {
           </div>
         </div>
       </div>
-      <span className="absolute right-[7%] bottom-[7%] rounded-full bg-lime-400 px-3.5 py-1.5 text-[11px] font-semibold text-ink-950 shadow-lg transition-transform duration-[450ms] ease-out-expo group-hover/card:scale-110">
+      <span className="absolute right-[7%] bottom-[7%] rounded-full bg-lime-400 px-3.5 py-1.5 text-[11px] font-semibold text-on-lime shadow-lg transition-transform duration-[450ms] ease-out-expo group-hover/card:scale-110">
         ✓ Deployed
       </span>
     </div>
@@ -84,7 +84,7 @@ function Kpi({ value, lime = false }: { value: string; lime?: boolean }) {
     <div
       className={cn(
         "flex flex-col gap-1.5 rounded-md px-2 py-1.5",
-        lime ? "bg-lime-400 text-ink-950" : "border border-ink-700 text-paper-50",
+        lime ? "bg-lime-400 text-on-lime" : "border border-ink-700 text-paper-50",
       )}
     >
       <span className="font-display text-[12px] leading-none font-semibold">{value}</span>
@@ -146,7 +146,7 @@ function BusinessSystem() {
       <Module
         icon="▦"
         label="Stock"
-        iconClass="bg-lime-400 text-ink-950"
+        iconClass="bg-lime-400 text-on-lime"
         barClass="w-1/2 bg-lime-400"
         className="top-[13%] right-[7%] group-hover/card:translate-y-1"
       />

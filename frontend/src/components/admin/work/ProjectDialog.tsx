@@ -1,5 +1,6 @@
 "use client";
 
+import { ColorPicker } from "@/components/ui/ColorPicker";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
@@ -260,27 +261,13 @@ function ProjectForm({
             control={control}
             name="color"
             render={({ field }) => (
-              <div role="group" aria-label={d.color} className="flex flex-col gap-2">
-                <span className="text-label-s text-ink-300">{d.color}</span>
-                <div className="flex gap-3">
-                  {WORK_COLORS.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      title={t.colors[c]}
-                      aria-label={t.colors[c]}
-                      aria-pressed={field.value === c}
-                      onClick={() => field.onChange(c)}
-                      className={cn(
-                        "grid size-9 place-items-center rounded-full border transition-colors",
-                        field.value === c ? "border-paper-50" : "border-ink-600 hover:border-ink-400",
-                      )}
-                    >
-                      <span className={cn("size-4 rounded-full", WORK_COLOR_CLASSES[c].dot)} />
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <ColorPicker
+                label={d.color}
+                value={field.value}
+                onChange={field.onChange}
+                presets={WORK_COLORS.map((c) => ({ value: c, label: t.colors[c], dot: WORK_COLOR_CLASSES[c].dot }))}
+                labels={d.colorPicker}
+              />
             )}
           />
         </fieldset>

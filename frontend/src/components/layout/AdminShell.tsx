@@ -56,7 +56,7 @@ export function AdminShell({
           <div className="fixed inset-0 z-40 lg:hidden">
             <motion.div
               aria-hidden
-              className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

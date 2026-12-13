@@ -24,7 +24,7 @@ export function Checkbox({ label, id, className, ...props }: CheckboxProps) {
         <CheckIcon
           size={14}
           strokeWidth={3}
-          className="pointer-events-none absolute text-ink-950 opacity-0 transition-opacity peer-checked:opacity-100"
+          className="pointer-events-none absolute text-on-lime opacity-0 transition-opacity peer-checked:opacity-100"
         />
       </span>
       <span className="text-body-s text-ink-300">{label}</span>

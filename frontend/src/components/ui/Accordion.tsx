@@ -38,7 +38,7 @@ export function Accordion({
                   aria-hidden
                   className={cn(
                     "relative grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-[450ms] ease-out-expo",
-                    isOpen ? "bg-lime-400 text-ink-950" : "bg-ink-800 text-paper-50",
+                    isOpen ? "bg-lime-400 text-on-lime" : "bg-ink-800 text-paper-50",
                   )}
                 >
                   {/* "+" whose vertical bar collapses into "–" */}

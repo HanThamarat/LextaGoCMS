@@ -5,6 +5,7 @@ import {
   isDay,
   isTaskPriority,
   isWorkColor,
+  normalizeWorkColor,
   isWorkProjectStatus,
   type NewWorkProject,
   type TaskDoc,
@@ -73,8 +74,9 @@ export function parseProjectFields(input: Record<string, unknown>, partial: bool
   }
   if (has(input, "description")) out.description = text(input.description, WORK_LIMITS.description) || null;
   if (has(input, "color")) {
-    if (!isWorkColor(input.color)) throw new ValidationError("Unknown colour.", "work_invalid_color");
-    out.color = input.color;
+    const color = normalizeWorkColor(input.color);
+    if (!isWorkColor(color)) throw new ValidationError("Unknown colour.", "work_invalid_color");
+    out.color = color;
   }
   if (has(input, "status")) {
     if (!isWorkProjectStatus(input.status)) throw new ValidationError("Unknown status.", "work_invalid_status");
@@ -106,7 +108,7 @@ export function parseTaskFields(input: Record<string, unknown>, partial: boolean
   if (has(input, "assigneeId")) out.assigneeId = optionalId(input.assigneeId, "work_invalid_person");
   if (has(input, "color")) {
     if (input.color === null || input.color === "") out.color = null;
-    else if (isWorkColor(input.color)) out.color = input.color;
+    else if (isWorkColor(normalizeWorkColor(input.color))) out.color = normalizeWorkColor(input.color) as WorkColor;
     else throw new ValidationError("Unknown colour.", "work_invalid_color");
   }
   if (has(input, "labels")) {

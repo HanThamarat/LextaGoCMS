@@ -8,7 +8,7 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import { cn } from "@/lib/cn";
 import { formatDay } from "@/lib/date";
 import { isOverdue } from "@/lib/workDates";
-import { WORK_COLOR_CLASSES, type TaskPriority, type WorkColor, type WorkTask } from "@/store/work/types";
+import { workColor, type TaskPriority, type WorkColor, type WorkTask } from "@/store/work/types";
 
 export const PRIORITY_DOT: Record<TaskPriority, string> = {
   low: "bg-ink-400",
@@ -62,10 +62,11 @@ export function TaskCard({
       onKeyDown={onKey}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
+      style={workColor(task.color ?? projectColor).style}
       className={cn(
         "flex flex-col gap-3 compact:gap-2 rounded-lg border border-l-4 border-ink-700 bg-ink-900 p-4 compact:p-3 text-left transition-[border-color,opacity] outline-none",
         "hover:border-ink-600 focus-visible:border-indigo-500",
-        WORK_COLOR_CLASSES[task.color ?? projectColor].line,
+        workColor(task.color ?? projectColor).line,
         draggable && "cursor-grab active:cursor-grabbing",
         dragging && "opacity-40",
       )}

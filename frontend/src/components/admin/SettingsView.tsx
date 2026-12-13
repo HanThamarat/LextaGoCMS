@@ -3,6 +3,7 @@ import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Panel } from "./Panel";
+import { ThemeSettings } from "./ThemeSettings";
 
 /** Admin · Settings — personal preferences. Language lives here (moved out of the sidebar). */
 export function SettingsView({ locale, t }: { locale: Locale; t: Dictionary["admin"] }) {
@@ -15,6 +16,12 @@ export function SettingsView({ locale, t }: { locale: Locale; t: Dictionary["adm
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="max-w-sm text-body-s text-ink-300">{s.language.body}</p>
             <LanguageSwitcher locale={locale} label={t.nav.language} />
+          </div>
+        </Panel>
+        <Panel title={s.appearance.title} className="max-w-xl">
+          <div className="flex flex-col gap-4">
+            <p className="max-w-sm text-body-s text-ink-300">{s.appearance.body}</p>
+            <ThemeSettings labels={s.appearance} />
           </div>
         </Panel>
       </main>

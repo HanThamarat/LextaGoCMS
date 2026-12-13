@@ -44,7 +44,7 @@ export async function Footer() {
                         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         className={cn(
                           "text-body-s transition-colors hover:text-paper-50",
-                          link.highlight ? "text-lime-400" : "text-ink-400",
+                          link.highlight ? "text-lime-ink" : "text-ink-400",
                         )}
                       >
                         {link.label}
