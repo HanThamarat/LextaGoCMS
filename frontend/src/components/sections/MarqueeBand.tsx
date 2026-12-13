@@ -36,7 +36,7 @@ export async function MarqueeBand() {
           repeat={3}
           duration={40}
           pauseOnHover={false}
-          className="bg-lime-400 py-5 text-ink-950 sm:py-6"
+          className="bg-lime-400 py-5 text-on-lime sm:py-6"
           renderItem={item}
           separator={star}
         />

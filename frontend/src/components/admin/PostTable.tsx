@@ -59,7 +59,7 @@ export function PostTable({ posts, locale, t }: { posts: PostSummary[]; locale: 
               —
             </span>
             <span className="hidden text-body-s text-ink-400 md:block">{formatShortDate(post.publishedAt ?? post.createdAt, locale)}</span>
-            <span aria-hidden className="text-right text-label-s text-indigo-300">
+            <span aria-hidden className="text-right text-label-s text-indigo-ink">
               {t.editLabel}
             </span>
           </li>

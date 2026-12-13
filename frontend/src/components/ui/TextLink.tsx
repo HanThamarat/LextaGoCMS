@@ -10,7 +10,7 @@ export function TextLink({ arrow = false, className, children, ...props }: TextL
   return (
     <Link
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-sm text-label-s text-indigo-400 transition-colors hover:text-indigo-300",
+        "inline-flex items-center gap-1.5 rounded-sm text-label-s text-indigo-ink transition-colors hover:text-indigo-ink",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500",
         className,
       )}

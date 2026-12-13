@@ -30,7 +30,7 @@ export function AdminGuard({ locale, checking, children }: { locale: Locale; che
       {!isSuccess && (
         <div className="grid min-h-dvh place-items-center bg-ink-950">
           <span className="flex items-center gap-3 text-label-m text-ink-300">
-            <Spinner className="text-indigo-400" />
+            <Spinner className="text-indigo-ink" />
             {checking}
           </span>
         </div>

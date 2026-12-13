@@ -16,7 +16,7 @@ export function SlashConfetti({ count = 12 }: { count?: number }) {
             key={i}
             className={cn(
               "absolute font-display text-2xl font-semibold",
-              i % 2 ? "text-lime-400" : "text-indigo-300",
+              i % 2 ? "text-lime-ink" : "text-indigo-ink",
             )}
             initial={{ x: 0, y: 0, rotate: 0, scale: 0.5, opacity: 1 }}
             animate={{

@@ -148,7 +148,7 @@ export function LanguageSwitcher({
                   >
                     <Flag locale={l} size={30} />
                     <span className="flex-1">{localeMeta[l].label}</span>
-                    {active && <CheckIcon size={15} strokeWidth={2.75} className="text-lime-400" />}
+                    {active && <CheckIcon size={15} strokeWidth={2.75} className="text-lime-ink" />}
                   </Link>
                 </li>
               );

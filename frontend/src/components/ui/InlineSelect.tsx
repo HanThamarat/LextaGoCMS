@@ -33,7 +33,7 @@ export function InlineSelect<V extends string>({
       aria-label={label}
       className={cn("inline-flex", className)}
       menuAlign="end"
-      triggerClassName="inline-flex h-10 items-center gap-2.5 rounded-full border border-ink-700 bg-ink-900 pr-3.5 pl-4 text-label-s text-indigo-300 transition-colors hover:border-ink-600 aria-expanded:border-indigo-500"
+      triggerClassName="inline-flex h-10 items-center gap-2.5 rounded-full border border-ink-700 bg-ink-900 pr-3.5 pl-4 text-label-s text-indigo-ink transition-colors hover:border-ink-600 aria-expanded:border-indigo-500"
     >
       {(selected, open) => (
         <>

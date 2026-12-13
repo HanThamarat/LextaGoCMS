@@ -291,7 +291,7 @@ export function SelectMenu<V extends string>({
                       {option.label}
                       {option.hint && <span className="text-body-s font-normal text-ink-400">{option.hint}</span>}
                     </span>
-                    {isSelected && <CheckIcon size={14} className="shrink-0 text-lime-400" />}
+                    {isSelected && <CheckIcon size={14} className="shrink-0 text-lime-ink" />}
                   </li>
                 );
               })}

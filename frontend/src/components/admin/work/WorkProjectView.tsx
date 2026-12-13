@@ -17,7 +17,7 @@ import { cn } from "@/lib/cn";
 import { adminPaths } from "@/lib/site";
 import { selectCan } from "@/store/auth/authSlice";
 import { useAppSelector } from "@/store/hooks";
-import { WORK_COLOR_CLASSES, type TaskStatus, type WorkColor, type WorkTask } from "@/store/work/types";
+import { workColor, type TaskStatus, type WorkColor, type WorkTask } from "@/store/work/types";
 import {
   useGetWorkProjectQuery,
   useListWorkPeopleQuery,
@@ -41,7 +41,7 @@ export function WorkProjectView({ locale, t, id, view }: { locale: Locale; t: Di
   if (isLoading) {
     return (
       <div className="grid place-items-center py-32">
-        <Spinner className="size-6 text-indigo-400" />
+        <Spinner className="size-6 text-indigo-ink" />
       </div>
     );
   }
@@ -53,7 +53,7 @@ export function WorkProjectView({ locale, t, id, view }: { locale: Locale; t: Di
         <Notice tone="error" title={w.projects.loadError}>
           <span className="flex flex-wrap items-center gap-3">
             {errorMessage(t.errors, code === "unknown" || code === "invalid_id" ? "work_project_not_found" : code)}
-            <button type="button" onClick={refetch} className="text-label-s text-indigo-300 underline underline-offset-4">
+            <button type="button" onClick={refetch} className="text-label-s text-indigo-ink underline underline-offset-4">
               {t.retry}
             </button>
           </span>
@@ -62,7 +62,7 @@ export function WorkProjectView({ locale, t, id, view }: { locale: Locale; t: Di
     );
   }
 
-  const colors = WORK_COLOR_CLASSES[project.color];
+  const colors = workColor(project.color);
   const tabs = [
     { key: "board", label: w.board.tabs.board, href: adminPaths.workProject(locale, id) },
     { key: "calendar", label: w.board.tabs.calendar, href: adminPaths.workProjectCalendar(locale, id) },
@@ -73,7 +73,7 @@ export function WorkProjectView({ locale, t, id, view }: { locale: Locale; t: Di
       <AdminTopbar
         title={
           <span className="flex items-center gap-3">
-            <span className={cn("rounded-full px-2.5 py-1 text-mono-tag", colors.chip)}>{project.key}</span>
+            <span style={colors.style} className={cn("rounded-full px-2.5 py-1 text-mono-tag", colors.chip)}>{project.key}</span>
             {project.name}
           </span>
         }
@@ -193,13 +193,13 @@ function BoardPane({
 
       {isLoading ? (
         <div className="grid place-items-center py-20">
-          <Spinner className="size-6 text-indigo-400" />
+          <Spinner className="size-6 text-indigo-ink" />
         </div>
       ) : error ? (
         <Notice tone="error" title={w.board.loadError}>
           <span className="flex flex-wrap items-center gap-3">
             {errorMessage(t.errors, toApiError(error).code)}
-            <button type="button" onClick={refetch} className="text-label-s text-indigo-300 underline underline-offset-4">
+            <button type="button" onClick={refetch} className="text-label-s text-indigo-ink underline underline-offset-4">
               {t.retry}
             </button>
           </span>

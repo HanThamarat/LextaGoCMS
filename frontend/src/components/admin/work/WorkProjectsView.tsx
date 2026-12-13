@@ -19,7 +19,7 @@ import { interpolate } from "@/lib/format";
 import { adminPaths } from "@/lib/site";
 import { selectCan } from "@/store/auth/authSlice";
 import { useAppSelector } from "@/store/hooks";
-import { WORK_COLOR_CLASSES, WORK_PROJECT_STATUSES, type WorkProjectStatus, type WorkProjectSummary } from "@/store/work/types";
+import { workColor, WORK_PROJECT_STATUSES, type WorkProjectStatus, type WorkProjectSummary } from "@/store/work/types";
 import { useListWorkPeopleQuery, useListWorkProjectsQuery } from "@/store/work/workApi";
 import { ProjectDialog } from "./ProjectDialog";
 
@@ -61,13 +61,13 @@ export function WorkProjectsView({ locale, t }: { locale: Locale; t: Dictionary[
 
         {isLoading ? (
           <div className="grid place-items-center py-20">
-            <Spinner className="size-6 text-indigo-400" />
+            <Spinner className="size-6 text-indigo-ink" />
           </div>
         ) : error ? (
           <Notice tone="error" title={w.projects.loadError}>
             <span className="flex flex-wrap items-center gap-3">
               {errorMessage(t.errors, toApiError(error).code)}
-              <button type="button" onClick={refetch} className="text-label-s text-indigo-300 underline underline-offset-4">
+              <button type="button" onClick={refetch} className="text-label-s text-indigo-ink underline underline-offset-4">
                 {t.retry}
               </button>
             </span>
@@ -101,7 +101,7 @@ export function WorkProjectsView({ locale, t }: { locale: Locale; t: Dictionary[
 }
 
 function ProjectCard({ project, lead, locale, t }: { project: WorkProjectSummary; lead?: string; locale: Locale; t: Dictionary["admin"]["work"] }) {
-  const colors = WORK_COLOR_CLASSES[project.color];
+  const colors = workColor(project.color);
   const pct = project.taskCount ? Math.round((project.doneCount / project.taskCount) * 100) : 0;
   return (
     <Link
@@ -110,7 +110,7 @@ function ProjectCard({ project, lead, locale, t }: { project: WorkProjectSummary
       className="flex h-full flex-col gap-4 compact:gap-3 rounded-lg border border-ink-700 bg-ink-900 p-5 compact:p-4 transition-colors outline-none hover:border-ink-600 focus-visible:border-indigo-500"
     >
       <div className="flex items-center justify-between gap-3">
-        <span className={cn("rounded-full px-2.5 py-1 text-mono-tag", colors.chip)}>{project.key}</span>
+        <span style={colors.style} className={cn("rounded-full px-2.5 py-1 text-mono-tag", colors.chip)}>{project.key}</span>
         <span className="text-body-s text-ink-300">{t.projects.status[project.status]}</span>
       </div>
       <div className="flex flex-col gap-1">
@@ -119,7 +119,7 @@ function ProjectCard({ project, lead, locale, t }: { project: WorkProjectSummary
       </div>
       <div className="flex flex-col gap-2">
         <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-1.5 overflow-hidden rounded-full bg-ink-700">
-          <div className={cn("h-full rounded-full", colors.dot)} style={{ width: `${pct}%` }} />
+          <div className={cn("h-full rounded-full", colors.dot)} style={{ ...colors.style, width: `${pct}%` }} />
         </div>
         <p className="text-body-s text-ink-300 tabular-nums">
           {project.taskCount ? interpolate(t.projects.taskProgress, { done: project.doneCount, count: project.taskCount }) : t.projects.noTasks}

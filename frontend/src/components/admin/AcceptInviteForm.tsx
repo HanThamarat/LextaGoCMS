@@ -32,7 +32,7 @@ export function AcceptInviteForm({ t, locale }: { t: Dictionary["auth"]; locale:
   if (isLoading) {
     return (
       <div className="flex items-center gap-3 text-label-m text-ink-300">
-        <Spinner className="text-indigo-400" />
+        <Spinner className="text-indigo-ink" />
         {i.checking}
       </div>
     );

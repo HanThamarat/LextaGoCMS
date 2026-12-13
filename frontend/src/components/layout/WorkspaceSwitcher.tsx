@@ -12,8 +12,8 @@ import { adminPaths } from "@/lib/site";
 type Workspace = "cms" | "work";
 
 const CHIP = {
-  cms: "bg-indigo-500/20 text-indigo-300",
-  work: "bg-lime-400/20 text-lime-400",
+  cms: "bg-indigo-500/20 text-indigo-ink",
+  work: "bg-lime-400/20 text-lime-ink",
 } as const;
 
 function Chip({ workspace, size }: { workspace: Workspace; size: "sm" | "md" }) {

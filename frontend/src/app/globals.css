@@ -32,6 +32,11 @@
   --color-mint-500: #2fd9a0;
   --color-amber-500: #ffb020;
   --color-coral-500: #ff6b4a;
+  /* Accent colours used as TEXT/strokes on page surfaces — darker shades in the light theme */
+  --color-lime-ink: #d6ff4a;
+  --color-indigo-ink: #7f72ff;
+  /* Dark text that stays dark on lime / amber / mint fills in both themes */
+  --color-on-lime: #07080c;
 
   /* Fonts (CSS vars set by next/font in layout.tsx) */
   /* Per-glyph fallbacks: Sora/Instrument have no Cyrillic or Thai → Inter / Noto. */
@@ -165,11 +170,51 @@
   letter-spacing: -0.02em;
 }
 
+/* ── Themes ───────────────────────────────────────────────────────────────
+   Dark is the default token set (above). Light re-maps the ink/paper scales, so every
+   `bg-ink-*` / `text-paper-50` utility flips automatically. `.theme-dark` pins a subtree
+   (brand panel, code blocks) to the dark palette. The choice (system | light | dark) is
+   resolved to `data-theme` on <html> by lib/theme.ts. */
+html[data-theme="light"] {
+  --color-ink-950: #f5f3ec;
+  --color-ink-900: #ffffff;
+  --color-ink-800: #eeebe1;
+  --color-ink-700: #e0dccf;
+  --color-ink-600: #cdc8b8;
+  --color-ink-500: #a39e8e;
+  --color-ink-400: #6a665a;
+  --color-ink-300: #504d43;
+  --color-ink-200: #38362e;
+  --color-ink-100: #1d1c17;
+  --color-paper-50: #0b0d14;
+  --color-paper-100: #12151f;
+  --color-paper-200: #1b1f2c;
+  --color-lime-ink: #587000;
+  --color-indigo-ink: #4b3bf5;
+  color-scheme: light;
+}
+.theme-dark {
+  --color-ink-950: #07080c;
+  --color-ink-900: #0b0d14;
+  --color-ink-800: #12151f;
+  --color-ink-700: #1b1f2c;
+  --color-ink-600: #2a2f3f;
+  --color-ink-500: #454b5e;
+  --color-ink-400: #6b7185;
+  --color-ink-300: #9ca1b2;
+  --color-ink-200: #c9ccd6;
+  --color-ink-100: #e7e8ee;
+  --color-paper-50: #fbfaf7;
+  --color-lime-ink: #d6ff4a;
+  --color-indigo-ink: #7f72ff;
+  color-scheme: dark;
+}
+
 /* ── Compact density ──────────────────────────────────────────────────────
    The Project workspace renders <DensityMarker/>; while it is on the page the whole app (incl. portalled menus,
    dialogs, date picker) shrinks: ~12px body text and tighter controls. Use `compact:` on sizes that should follow. */
-@custom-variant compact (html:has([data-density-marker="compact"]) &);
-html:has([data-density-marker="compact"]) {
+@custom-variant compact (:is(html:has([data-density-marker="compact"]), html[data-density="compact"]) &);
+:is(html:has([data-density-marker="compact"]), html[data-density="compact"]) {
   --fs-body-l: 0.875rem;  --lh-body-l: 1.375rem;
   --fs-body-m: 0.75rem;   --lh-body-m: 1.25rem;
   --fs-body-s: 0.6875rem; --lh-body-s: 1rem;
@@ -197,10 +242,11 @@ html:has([data-density-marker="compact"]) {
     background: var(--color-ink-950);
     color: var(--color-paper-50);
     font-family: var(--font-sans);
+    transition: background-color 250ms ease, color 250ms ease;
   }
   ::selection {
     background: var(--color-lime-400);
-    color: var(--color-ink-950);
+    color: var(--color-on-lime);
   }
   :focus-visible {
     outline: 2px solid var(--color-indigo-400);
@@ -245,7 +291,7 @@ html:has([data-density-marker="compact"]) {
     font-style: italic;
   }
   .post-prose a {
-    @apply text-indigo-300 underline decoration-indigo-300/50 underline-offset-4 transition-colors hover:text-indigo-100;
+    @apply text-indigo-ink underline decoration-indigo-ink/50 underline-offset-4 transition-colors hover:text-paper-50;
     cursor: pointer;
   }
   .post-prose h1 {
@@ -275,7 +321,7 @@ html:has([data-density-marker="compact"]) {
     list-style: decimal;
   }
   .post-prose ol > li::marker {
-    @apply text-lime-400;
+    @apply text-lime-ink;
   }
   .post-prose li > p {
     min-height: 0;
@@ -291,7 +337,7 @@ html:has([data-density-marker="compact"]) {
     @apply my-8 border-0 border-t border-ink-700;
   }
   .post-prose code:not(pre code) {
-    @apply rounded-sm bg-ink-800 px-1.5 py-0.5 text-mono-tag text-lime-300;
+    @apply rounded-sm bg-ink-800 px-1.5 py-0.5 text-mono-tag text-lime-ink;
     text-transform: none;
     letter-spacing: 0;
   }
@@ -313,7 +359,8 @@ html:has([data-density-marker="compact"]) {
     outline: none;
   }
 
-  /* syntax colours (lowlight / highlight.js classes) */
+  /* syntax colours (lowlight / highlight.js classes) — code cards are always dark */
+  .code-card { color-scheme: dark; }
   .code-card .hljs-comment,
   .code-card .hljs-quote {
     @apply text-ink-400;

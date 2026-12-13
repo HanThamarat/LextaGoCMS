@@ -34,7 +34,7 @@ export function SidebarItem({
       <span className={cn("shrink-0", active ? "text-white" : href ? "text-ink-300" : "text-ink-500")}>{icon}</span>
       <span className="flex-1 truncate">{label}</span>
       {badge ? (
-        <span className="grid h-6 min-w-6 place-items-center rounded-full bg-lime-400 px-1.5 text-label-s text-ink-950">
+        <span className="grid h-6 min-w-6 place-items-center rounded-full bg-lime-400 px-1.5 text-label-s text-on-lime">
           {badge}
         </span>
       ) : null}

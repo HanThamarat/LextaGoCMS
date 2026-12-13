@@ -127,13 +127,13 @@ export function BlogView({ locale, t }: { locale: Locale; t: Dictionary["admin"]
 
         {isLoading ? (
           <div className="grid place-items-center py-20">
-            <Spinner className="size-6 text-indigo-400" />
+            <Spinner className="size-6 text-indigo-ink" />
           </div>
         ) : error ? (
           <Notice tone="error" title={b.loadError}>
             <span className="flex flex-wrap items-center gap-3">
               {errorMessage(t.errors, toApiError(error).code)}
-              <button type="button" onClick={refetch} className="text-label-s text-indigo-300 underline underline-offset-4">
+              <button type="button" onClick={refetch} className="text-label-s text-indigo-ink underline underline-offset-4">
                 {t.retry}
               </button>
             </span>

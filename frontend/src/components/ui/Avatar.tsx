@@ -27,7 +27,7 @@ export function Avatar({
         "grid shrink-0 place-items-center rounded-full font-display font-semibold",
         pending
           ? "border border-dashed border-ink-500 text-ink-400"
-          : "bg-linear-135 from-indigo-500 via-indigo-300 to-lime-400 text-ink-950",
+          : "bg-linear-135 from-indigo-500 via-indigo-300 to-lime-400 text-on-lime",
         className,
       )}
     >

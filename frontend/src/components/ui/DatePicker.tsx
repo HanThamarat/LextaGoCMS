@@ -287,9 +287,9 @@ export function DatePicker({
                               "mx-auto grid size-9 place-items-center rounded-full text-label-s tabular-nums transition-colors outline-none",
                               "focus-visible:outline-2 focus-visible:outline-indigo-400",
                               selected
-                                ? "bg-lime-400 text-ink-950"
+                                ? "bg-lime-400 text-on-lime"
                                 : day === current
-                                  ? "border border-lime-400/70 text-lime-300 hover:bg-ink-800"
+                                  ? "border border-lime-400/70 text-lime-ink hover:bg-ink-800"
                                   : outside
                                     ? "text-ink-500 hover:bg-ink-800"
                                     : "text-paper-50 hover:bg-ink-800",
@@ -309,7 +309,7 @@ export function DatePicker({
                     type="button"
                     disabled={!!min && current < min}
                     onClick={() => pick(current)}
-                    className="rounded-full px-3 py-1.5 text-label-s text-indigo-300 transition-colors hover:bg-ink-800 hover:text-indigo-100 disabled:pointer-events-none disabled:opacity-40"
+                    className="rounded-full px-3 py-1.5 text-label-s text-indigo-ink transition-colors hover:bg-ink-800 hover:text-indigo-100 disabled:pointer-events-none disabled:opacity-40"
                   >
                     {labels.today}
                   </button>

@@ -206,7 +206,7 @@ function StyleMenu({ current, labels, onPick }: { current: StyleId; labels: Edit
               )}
             >
               <span className={STYLE_CLASS[style]}>{labels.styles[style]}</span>
-              {style === current && <CheckIcon size={14} className="text-lime-400" />}
+              {style === current && <CheckIcon size={14} className="text-lime-ink" />}
             </button>
           ))}
         </div>

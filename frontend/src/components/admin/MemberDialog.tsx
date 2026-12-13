@@ -158,7 +158,7 @@ function MemberForm({
             type="button"
             onClick={toggleStatus}
             disabled={busy}
-            className="self-start text-label-m text-paper-50 transition-colors hover:text-indigo-300 disabled:opacity-50"
+            className="self-start text-label-m text-paper-50 transition-colors hover:text-indigo-ink disabled:opacity-50"
           >
             {disabled ? m.enable : m.disable}
           </button>

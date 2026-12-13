@@ -15,8 +15,8 @@ export function Accent({
     <span
       className={cn(
         "serif-accent pr-[0.06em]",
-        tone === "indigo" && "text-indigo-400",
-        tone === "lime" && "text-lime-400",
+        tone === "indigo" && "text-indigo-ink",
+        tone === "lime" && "text-lime-ink",
         className,
       )}
     >

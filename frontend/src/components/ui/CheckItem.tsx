@@ -6,7 +6,7 @@ import { CheckIcon } from "./Icon";
 export function CheckItem({ children, index = 0 }: { children: ReactNode; index?: number }) {
   return (
     <li className="flex items-center gap-3 text-body-m text-white">
-      <Pop delay={index * 90} className="grid size-6 shrink-0 place-items-center rounded-full bg-lime-400 text-ink-950">
+      <Pop delay={index * 90} className="grid size-6 shrink-0 place-items-center rounded-full bg-lime-400 text-on-lime">
         <CheckIcon size={13} strokeWidth={3} />
       </Pop>
       {children}

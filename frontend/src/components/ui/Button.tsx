@@ -11,12 +11,12 @@ const variantStyles: Record<ButtonVariant, { root: string; fill: string; chip: s
   primary: {
     root: "bg-indigo-500 text-white",
     fill: "bg-indigo-400",
-    chip: "bg-lime-400 text-ink-950",
+    chip: "bg-lime-400 text-on-lime",
   },
   accent: {
-    root: "bg-lime-400 text-ink-950",
+    root: "bg-lime-400 text-on-lime",
     fill: "bg-lime-300",
-    chip: "bg-ink-950 text-lime-400",
+    chip: "bg-ink-950 text-lime-ink",
   },
   secondary: {
     root: "border border-ink-600 text-paper-50",

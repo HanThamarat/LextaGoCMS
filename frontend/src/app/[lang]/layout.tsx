@@ -11,6 +11,8 @@ import {
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { densityInitScript } from "@/lib/density";
+import { themeInitScript } from "@/lib/theme";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { localeMeta, locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/getDictionary";
@@ -44,7 +46,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [locale, { admin }] = await Promise.all([getLocale(), getDictionary()]);
   return (
-    <html lang={localeMeta[locale].htmlLang} className={`${fontVars} antialiased`}>
+    <html lang={localeMeta[locale].htmlLang} suppressHydrationWarning className={`${fontVars} antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + ";" + densityInitScript }} />
+      </head>
       <body className="min-h-dvh overflow-x-clip" suppressHydrationWarning>
         <StoreProvider>
           <MotionProvider>

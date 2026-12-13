@@ -8,7 +8,7 @@ export function SourceTag({ source, label, className }: { source: LeadSourceKind
     <span
       className={cn(
         "inline-flex h-6 items-center rounded-full border px-2.5 text-mono-tag whitespace-nowrap",
-        source === "fastwork" ? "border-lime-400/70 text-lime-400" : "border-ink-600 text-ink-200",
+        source === "fastwork" ? "border-lime-400/70 text-lime-ink" : "border-ink-600 text-ink-200",
         className,
       )}
     >

@@ -51,7 +51,7 @@ export function ActivityLog({
       <p className="-mt-3 mb-6 text-body-s text-ink-400">{a.subtitle}</p>
       {isLoading ? (
         <div className="grid place-items-center py-10">
-          <Spinner className="size-5 text-indigo-400" />
+          <Spinner className="size-5 text-indigo-ink" />
         </div>
       ) : error || !data ? (
         <Notice tone="error">{errorMessage(errors, toApiError(error).code)}</Notice>

@@ -49,7 +49,7 @@ export function ViewCaseCursor({
           initial={false}
           animate={{ scale: visible ? 1 : 0, opacity: visible ? 1 : 0 }}
           transition={{ duration: 0.3 }}
-          className="block -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-400 px-5 py-3 text-label-m whitespace-nowrap text-ink-950"
+          className="block -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-400 px-5 py-3 text-label-m whitespace-nowrap text-on-lime"
         >
           {label}
         </motion.span>

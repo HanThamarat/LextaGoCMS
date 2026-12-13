@@ -58,7 +58,7 @@ export function PostEditorView({ id, locale, t }: { id: string; locale: Locale; 
       <main className="p-5 lg:p-8">
         {isLoading ? (
           <div className="grid place-items-center py-24">
-            <Spinner className="size-6 text-indigo-400" />
+            <Spinner className="size-6 text-indigo-ink" />
           </div>
         ) : code === "post_not_found" ? (
           <PanelEmpty action={<Button size="md" href={adminPaths.blog(locale)}>{e.backToList}</Button>}>{e.notFound}</PanelEmpty>
@@ -66,7 +66,7 @@ export function PostEditorView({ id, locale, t }: { id: string; locale: Locale; 
           <Notice tone="error" title={e.loadError}>
             <span className="flex flex-wrap items-center gap-3">
               {error ? errorMessage(t.errors, code ?? "") : null}
-              <button type="button" onClick={refetch} className="text-label-s text-indigo-300 underline underline-offset-4">
+              <button type="button" onClick={refetch} className="text-label-s text-indigo-ink underline underline-offset-4">
                 {t.retry}
               </button>
             </span>

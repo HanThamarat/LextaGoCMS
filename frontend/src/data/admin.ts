@@ -61,9 +61,9 @@ export const accentSwatch: Record<ProjectAccent, string> = {
 
 /** Role pill colours (Figma Team & Roles: Owner lime · Admin indigo · Editor amber · Viewer muted). */
 export const roleTone: Record<UserRole, string> = {
-  owner: "bg-lime-400 text-ink-950",
+  owner: "bg-lime-400 text-on-lime",
   admin: "bg-indigo-500 text-white",
-  editor: "bg-amber-500 text-ink-950",
+  editor: "bg-amber-500 text-on-lime",
   viewer: "bg-ink-800 text-ink-300",
 };
 
