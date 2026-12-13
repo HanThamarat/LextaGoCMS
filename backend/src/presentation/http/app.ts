@@ -1,5 +1,6 @@
 import cors from "cors";
 import express from "express";
+import morgan from "morgan";
 import swaggerUi from "swagger-ui-express";
 import { env } from "../../config/env";
 import type { Container } from "../../container";
@@ -14,12 +15,15 @@ import { teamRoutes } from "./routes/teamRoutes";
 import { clientRoutes } from "./routes/clientRoutes";
 import { postRoutes } from "./routes/postRoutes";
 import { workRoutes } from "./routes/workRoutes";
+import { settingsRoutes } from "./routes/settingsRoutes";
 import { projectRoutes } from "./routes/projectRoutes";
 
 export function createApp(container: Container) {
   const app = express();
   if (env.isProduction) app.set("trust proxy", 1); // secure cookies behind a TLS proxy
 
+  // Request log: concise in dev, Apache "combined" in production. Health checks are skipped (Docker polls every 10 s).
+  app.use(morgan(env.isProduction ? "combined" : "dev", { skip: (req) => req.url === "/api/health" }));
   app.use(cors({ origin: env.corsOrigins, credentials: true }));
   app.use(express.json({ limit: "20kb" }));
   app.use(sessionMiddleware(container.sessionStore));
@@ -40,6 +44,7 @@ export function createApp(container: Container) {
   app.use("/api/posts", postRoutes(container.controllers.post));
   app.use("/api/clients", clientRoutes(container.controllers.client));
   app.use("/api/work", workRoutes(container.controllers.work));
+  app.use("/api/settings", settingsRoutes(container.controllers.settings));
   app.use("/api/team", teamRoutes(container.controllers.team));
   app.use("/api/dashboard", dashboardRoutes(container.controllers.dashboard));
   // public — uploaded images (covers are shown on the site); random names, no listing

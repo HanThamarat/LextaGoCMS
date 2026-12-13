@@ -48,7 +48,7 @@ export class WorkController {
     res.status(201).json({ task: await this.uc.createTask.execute(req.params.id, req.body ?? {}, req.user?.id ?? null) });
   };
   updateTask = async (req: Id, res: Response) => {
-    res.json({ task: await this.uc.updateTask.execute(req.params.id, req.body ?? {}) });
+    res.json({ task: await this.uc.updateTask.execute(req.params.id, req.body ?? {}, req.user?.id ?? null) });
   };
   moveTask = async (req: Id, res: Response) => {
     res.json({ task: await this.uc.moveTask.execute(req.params.id, req.body?.status, req.body?.index) });

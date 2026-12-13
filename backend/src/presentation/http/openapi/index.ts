@@ -7,6 +7,7 @@ import { leadPaths } from "./paths/leads";
 import { postPaths } from "./paths/posts";
 import { projectPaths } from "./paths/projects";
 import { systemPaths } from "./paths/system";
+import { settingsPaths } from "./paths/settings";
 import { teamPaths } from "./paths/team";
 
 /**
@@ -30,9 +31,10 @@ export const openApiDocument: O.Document = {
     { name: "Leads", description: "Briefs and the pipeline" },
     { name: "Projects", description: "Portfolio CMS" },
     { name: "Blog", description: "Insights / Blog articles" },
+    { name: "Settings", description: "Email notification recipients (owner only)" },
     { name: "Clients", description: "\"Trusted by teams at\" logos" },
     { name: "Team & Roles", description: "Members, invites, the roles matrix and the activity log" },
   ],
-  paths: { ...systemPaths, ...authPaths, ...dashboardPaths, ...leadPaths, ...projectPaths, ...postPaths, ...clientPaths, ...teamPaths },
+  paths: { ...systemPaths, ...authPaths, ...dashboardPaths, ...leadPaths, ...projectPaths, ...postPaths, ...clientPaths, ...teamPaths, ...settingsPaths },
   components: { schemas, securitySchemes },
 };

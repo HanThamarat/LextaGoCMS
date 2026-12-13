@@ -14,6 +14,7 @@ async function start() {
     const app = createApp(container);
     const server = app.listen(env.port, () => {
       console.log(`Server is running on port: ${env.port}`);
+      console.log(`Mail: ${env.smtp ? `SMTP ${env.smtp.host}:${env.smtp.port}` : "console (SMTP_HOST not set)"}`);
       console.log(`Upload storage: ${env.storageDriver}${env.r2 ? ` (bucket ${env.r2.bucket})` : ""}`);
     });
 

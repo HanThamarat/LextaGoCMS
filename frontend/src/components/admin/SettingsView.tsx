@@ -3,6 +3,7 @@ import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Panel } from "./Panel";
+import { NotificationSettings } from "./NotificationSettings";
 import { ThemeSettings } from "./ThemeSettings";
 
 /** Admin · Settings — personal preferences. Language lives here (moved out of the sidebar). */
@@ -24,6 +25,7 @@ export function SettingsView({ locale, t }: { locale: Locale; t: Dictionary["adm
             <ThemeSettings labels={s.appearance} />
           </div>
         </Panel>
+        <NotificationSettings t={t} />
       </main>
     </>
   );
