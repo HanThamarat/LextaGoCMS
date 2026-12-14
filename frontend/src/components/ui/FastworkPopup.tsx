@@ -52,11 +52,11 @@ export function FastworkPopup({ t, theme = "light" }: { t: Dictionary["popup"]; 
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 120, opacity: 0 }}
           transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
-          className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[720px] px-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6 sm:px-0 sm:pb-0"
+          className="fixed inset-x-3 bottom-4 z-40 mx-auto max-w-[720px] sm:bottom-6"
         >
           <div
             className={cn(
-              "relative flex w-full items-center gap-3 rounded-[36px] py-3 pr-3 pl-[88px] sm:rounded-full shadow-[0_24px_60px_rgb(0_0_0/0.35)] sm:gap-6 sm:py-5 sm:pr-5 sm:pl-[132px]",
+              "relative flex items-center gap-4 rounded-full py-3 pr-3 pl-[84px] shadow-[0_24px_60px_rgb(0_0_0/0.35)] sm:gap-6 sm:py-5 sm:pr-5 sm:pl-[132px]",
               dark ? "border border-ink-700 bg-ink-900" : "bg-white",
             )}
           >
@@ -97,7 +97,7 @@ export function FastworkPopup({ t, theme = "light" }: { t: Dictionary["popup"]; 
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-label-m transition-colors sm:h-14 sm:gap-2 sm:px-6",
+                "inline-flex h-12 shrink-0 items-center gap-2 rounded-full px-4 text-label-m transition-colors sm:h-14 sm:px-6",
                 dark ? "bg-lime-400 text-on-lime hover:bg-lime-300" : "bg-on-lime text-white hover:bg-[#12151f]",
               )}
             >
@@ -109,7 +109,7 @@ export function FastworkPopup({ t, theme = "light" }: { t: Dictionary["popup"]; 
               type="button"
               onClick={dismiss}
               aria-label={t.close}
-              className="absolute -top-3 right-2 grid size-9 place-items-center rounded-full border border-[#e7e8ee] bg-white text-on-lime shadow-md transition-transform hover:scale-110 sm:-top-4 sm:-right-3"
+              className="absolute -top-3 -right-1 grid size-9 place-items-center rounded-full border border-[#e7e8ee] bg-white text-on-lime shadow-md transition-transform hover:scale-110 sm:-top-4 sm:-right-3"
             >
               <CloseIcon size={16} />
             </button>
