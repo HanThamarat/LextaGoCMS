@@ -14,7 +14,7 @@ export async function Navbar() {
     <header className="fixed inset-x-0 top-4 z-50 px-3 sm:top-6 sm:px-8 lg:px-20 motion-safe:animate-[slide-down_800ms_var(--ease-out-expo)_both]">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between rounded-full border border-ink-700 bg-ink-900/72 py-3.5 pr-3.5 pl-6 backdrop-blur-xl"
+        className="relative mx-auto flex h-[72px] max-w-[1280px] items-center justify-between rounded-full border border-ink-700 bg-ink-900/72 py-3.5 pr-3.5 pl-6 backdrop-blur-xl"
       >
         <Link href={`/${locale}`} aria-label={t.home}>
           <Logo />
@@ -37,14 +37,14 @@ export async function Navbar() {
           </Button>
 
           {/* Mobile menu — no JS needed */}
-          <details className="group relative lg:hidden">
+          <details className="group lg:hidden">
             <summary
               aria-label={t.openMenu}
               className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-ink-600 text-paper-50 [&::-webkit-details-marker]:hidden"
             >
               <MenuIcon size={20} />
             </summary>
-            <div className="absolute top-14 right-0 flex w-60 flex-col gap-1 rounded-lg border border-ink-700 bg-ink-900 p-3 shadow-2xl">
+            <div className="absolute inset-x-0 top-[calc(100%+8px)] flex w-full flex-col gap-1 rounded-lg border border-ink-700 bg-ink-900 p-3 shadow-2xl">
               {links.map((link) => (
                 <a
                   key={link.href}
