@@ -33,7 +33,6 @@ export const contactLinks = {
 };
 
 export const socialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com" },
-  { label: "Dribbble", href: "https://dribbble.com" },
-  { label: "GitHub", href: "https://github.com" },
+  { label: "GitHub", href: "https://github.com/HanThamarat" },
+  { label: "Instagram", href: "https://www.instagram.com/han.thamarat" },
 ];
